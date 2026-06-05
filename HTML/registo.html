@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ColorSight — Registo</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Exo+2:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../CSS/index.css"/>
+
+</head>
+<body>
+
+
+  <!-- ═══════ NAV ═══════ -->
+  <nav>
+    <a href="index.html" class="nav-logo">
+      
+      ColorSight
+    </a>
+    <div class="nav-links">
+      <a href="#testar">Testar Demo</a>
+      <a href="sobrenos.html">Sobre Nós</a>
+      <a href="registo.html">Registo</a>
+      <a href="login.html" class="nav-cta">Login</a>
+    </div>
+  </nav>
+
+<div class="page">
+  <div class="auth-card">
+
+    <!-- ESQUERDA -->
+    <div class="auth-left">
+      <div class="auth-badge"><span class="auth-badge-dot"></span> Junta-te à missão</div>
+
+      <div class="auth-left-text">
+        <h2>Descobre o teu<br/><span>perfil visual.</span></h2>
+        <p>Sabia que 8% dos humanos têm daltonismo e muitos nunca souberam? O ColorSight revela o herói que representa a tua visão única.</p>
+      </div>
+
+      <div class="auth-img">
+        <img src="../IMG/imagemLogin.png" alt="Ilustração ColorSight"/>
+      </div>
+
+      <div class="feature-list">
+        <div class="feature-item"><div class="feature-icon">🎮</div> Diagnóstico visual gamificado</div>
+        <div class="feature-item"><div class="feature-icon">🦸</div> Herói cromático personalizado</div>
+        <div class="feature-item"><div class="feature-icon">💡</div> Dicas práticas para o teu dia-a-dia</div>
+      </div>
+    </div>
+
+    <!-- DIREITA -->
+    <div class="auth-right">
+      <div class="auth-right-header">
+        <h1>Criar Conta</h1>
+        <p>Começa a tua jornada de autoconhecimento visual</p>
+      </div>
+
+      <div class="form-group">
+        <label for="nome">Nome do Explorador</label>
+        <input id="nome" class="plain" type="text" placeholder="Thiago Da Luz"/>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <div class="input-wrap">
+          <span class="icon"></span>
+          <input id="email" type="email" placeholder="aventureiro@gmail.com"/>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Código Secreto</label>
+        <div class="input-wrap">
+          <span class="icon"></span>
+          <input id="password" type="password" placeholder="••••••••"/>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <div class="checkbox-legend">Tens daltonismo diagnosticado?</div>
+        <div class="checkbox-row">
+          <label class="checkbox-option" id="label-sim">
+            <input type="checkbox" id="daltonismo-sim"/> Sim
+          </label>
+          <label class="checkbox-option" id="label-nao">
+            <input type="checkbox" id="daltonismo-nao"/> Não
+          </label>
+        </div>
+      </div>
+
+      
+
+      <button id="btn-criar" class="btn-enter" type="button">Criar Conta &nbsp;→</button>
+
+      <p class="switch-link">Já tens conta? <a href="login.html">Faz login</a></p>
+    </div>
+
+  </div>
+</div>
+
+<!-- Mensagens -->
+      <div id="msg-erro" class="msg msg-erro">⚠ <span></span></div>
+      <div id="msg-sucesso" class="msg msg-sucesso">✓ <span></span></div>
+
+  <!-- ═══════ FOOTER ═══════ -->
+  <footer>
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">
+          
+          ColorSight
+        </div>
+        <p class="footer-about">A tua percepção visual é extraordinária e envolvente. Descobrindo que és daltónico abre-se um mundo novo de compreensão.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Plataforma</h4>
+        <ul>
+          <li><a href="#">Testar Demo</a></li>
+          <li><a href="#">Tipos de Daltonismo</a></li>
+          <li><a href="#">Dungeon da Cor</a></li>
+          <li><a href="#">Herói Cromático</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Conta</h4>
+        <ul>
+          <li><a href="registo.html">Criar Conta</a></li>
+          <li><a href="login.html">Login</a></li>
+          <li><a href="#">Perfil</a></li>
+          <li><a href="#">Resultados</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Info</h4>
+        <ul>
+          <li><a href="#">Sobre Nós</a></li>
+          <li><a href="#">Privacidade</a></li>
+          <li><a href="#">Termos</a></li>
+          <li><a href="#">Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 ColorSight. Todos os direitos reservados.</span>
+      <span>Contacto: geral@tinted.pt · +351 912 345 678</span>
+    </div>
+  </footer>
+
+<!-- JS como módulo ES6 -->
+<script type="module" src="../JS/VIEWS/registo.js"></script>
+
+<!-- highlight dos checkboxes -->
+<script>
+  const checkSim  = document.getElementById('daltonismo-sim');
+  const checkNao  = document.getElementById('daltonismo-nao');
+  const labelSim  = document.getElementById('label-sim');
+  const labelNao  = document.getElementById('label-nao');
+
+  checkSim.addEventListener('change', () => {
+    if (checkSim.checked) { checkNao.checked = false; labelNao.classList.remove('selected'); }
+    labelSim.classList.toggle('selected', checkSim.checked);
+  });
+  checkNao.addEventListener('change', () => {
+    if (checkNao.checked) { checkSim.checked = false; labelSim.classList.remove('selected'); }
+    labelNao.classList.toggle('selected', checkNao.checked);
+  });
+</script>
+</body>
+</html>

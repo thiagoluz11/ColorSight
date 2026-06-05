@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ColorSight – A tua Visão Merece uma Resposta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<link rel="stylesheet" href="../CSS/index.css"/>
+  <style>
+  </style>
+</head>
+<body>
+
+  <!-- ═══════ NAV ═══════ -->
+  <nav>
+    <a href="index.html" class="nav-logo">
+      
+      ColorSight
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="sobrenos.html">Sobre Nós</a>
+      <a href="ChatBot.html">Chat Bot</a>
+      <a href="perfil.html" class="nav-cta">Perfil</a>
+    </div>
+  </nav>
+
+  <main class="dashboard-page">
+
+  <section class="dashboard-hero">
+    <div class="welcome-block">
+      <h1>Olá <span id="welcome-name"></span></h1>
+      <p>
+        Completa os 4 testes interativos para analisarmos a forma como percebes diferentes cores e padrões visuais.
+        Cada teste foi desenvolvido para identificar possíveis sinais de daltonismo e ajudar-te a compreender melhor a tua visão.
+      </p>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-image-card">
+        <img src="../IMG/image 10.png" alt="Herói visual bloqueado">
+      </div>
+
+      <div class="hero-text-card">
+        <h2>Abraça o teu herói visual</h2>
+        <p>
+          Cada pessoa vê o mundo de forma única — e o teu herói representa exatamente isso.
+        </p>
+        <p>
+          Ao completares todos os níveis, vais descobrir um herói criado com base na tua perceção visual.
+        </p>
+        <p>
+          O resultado não é uma limitação. É parte da tua identidade visual.
+        </p>
+
+        <a href="#testes" class="btn-primary">
+          Comece o diagnóstico →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="testes" class="levels-section">
+    <h2>Termine os testes e revele o herói da tua visão.</h2>
+
+    <!-- ═══════ TESTES / DUNGEON ═══════ -->
+<section class="tests-section">
+  <div class="dungeon-section">
+
+    <div class="section-center reveal">
+      <div class="section-tag">Diagnóstico</div>
+
+      <h2 class="section-title">
+        Termina os testes e revela o
+        <span>herói da tua visão</span>
+      </h2>
+
+      <p class="section-sub">
+        Cada nível representa uma etapa do teu diagnóstico cromático.
+        Completa todos os desafios para desbloquear o teu herói visual.
+      </p>
+    </div>
+
+    <div class="tests-map">
+
+      <!-- CARD 1 -->
+      <div class="dungeon-card active-test reveal"
+        style="--card-glow: rgba(0,212,255,0.2);">
+
+        <div class="dungeon-card-glow"></div>
+
+        <div class="dungeon-icon"
+          style="
+          --card-icon-bg:rgba(0,212,255,0.1);
+          --card-icon-border:rgba(0,212,255,0.25);
+          color:#00d4ff;">
+
+          <i class="fa-solid fa-eye"></i>
+        </div>
+
+        <div class="dungeon-level" style="color:#00d4ff;">
+          Nível 1 · Disponível
+        </div>
+
+        <div class="dungeon-title">
+          Identificar as Cores
+        </div>
+
+        <div class="dungeon-desc">
+          Descobre diferenças subtis entre tons e começa
+          a tua jornada cromática.
+        </div>
+
+        <a href="login.html"
+          class="btn-dungeon"
+          style="
+          --card-btn:rgba(0,212,255,0.1);
+          --card-btn-border:rgba(0,212,255,0.3);
+          --card-btn-color:#00d4ff;
+          --card-btn-hover:rgba(0,212,255,0.2);">
+
+          <i class="fa-solid fa-play"></i>
+          Começar
+        </a>
+      </div>
+
+      <!-- CARD 2 -->
+      <div class="dungeon-card locked test-right reveal reveal-delay-1"
+        style="--card-glow:rgba(245,166,35,0.15);">
+
+        <div class="dungeon-card-glow"></div>
+
+        <div class="dungeon-lock">
+          <i class="fa-solid fa-lock"></i>
+        </div>
+
+        <div class="dungeon-icon"
+          style="
+          --card-icon-bg:rgba(245,166,35,0.1);
+          --card-icon-border:rgba(245,166,35,0.25);
+          color:#f5a623;">
+
+          <i class="fa-solid fa-circle-half-stroke"></i>
+        </div>
+
+        <div class="dungeon-level" style="color:#f5a623;">
+          Nível 2 · Bloqueado
+        </div>
+
+        <div class="dungeon-title">
+          Distinguir Padrões
+        </div>
+
+        <div class="dungeon-desc">
+          Analisa padrões complexos e interpreta formas,
+          contraste e profundidade visual.
+        </div>
+
+        <a href="login.html"
+          class="btn-dungeon"
+          style="
+          --card-btn:rgba(245,166,35,0.08);
+          --card-btn-border:rgba(245,166,35,0.2);
+          --card-btn-color:#f5a623;">
+
+          <i class="fa-solid fa-lock"></i>
+          Bloqueado
+        </a>
+      </div>
+
+      <!-- CARD 3 -->
+      <div class="dungeon-card locked test-left reveal reveal-delay-2"
+        style="--card-glow:rgba(232,93,93,0.15);">
+
+        <div class="dungeon-card-glow"></div>
+
+        <div class="dungeon-lock">
+          <i class="fa-solid fa-lock"></i>
+        </div>
+
+        <div class="dungeon-icon"
+          style="
+          --card-icon-bg:rgba(232,93,93,0.1);
+          --card-icon-border:rgba(232,93,93,0.25);
+          color:#e85d5d;">
+
+          <i class="fa-solid fa-palette"></i>
+        </div>
+
+        <div class="dungeon-level" style="color:#e85d5d;">
+          Nível 3 · Bloqueado
+        </div>
+
+        <div class="dungeon-title">
+          Mistura de Cores
+        </div>
+
+        <div class="dungeon-desc">
+          Explora combinações cromáticas e percebe
+          como o teu cérebro interpreta o espectro.
+        </div>
+
+        <a href="login.html"
+          class="btn-dungeon"
+          style="
+          --card-btn:rgba(232,93,93,0.08);
+          --card-btn-border:rgba(232,93,93,0.2);
+          --card-btn-color:#e85d5d;">
+
+          <i class="fa-solid fa-lock"></i>
+          Bloqueado
+        </a>
+      </div>
+
+      <!-- CARD 4 -->
+      <div class="dungeon-card locked test-final reveal reveal-delay-3"
+        style="--card-glow:rgba(124,58,237,0.15);">
+
+        <div class="dungeon-card-glow"></div>
+
+        <div class="dungeon-lock">
+          <i class="fa-solid fa-lock"></i>
+        </div>
+
+        <div class="dungeon-icon"
+          style="
+          --card-icon-bg:rgba(124,58,237,0.1);
+          --card-icon-border:rgba(124,58,237,0.25);
+          color:#7c3aed;">
+
+          <i class="fa-solid fa-crown"></i>
+        </div>
+
+        <div class="dungeon-level" style="color:#7c3aed;">
+          Resultado Final
+        </div>
+
+        <div class="dungeon-title">
+          Revelar o Herói
+        </div>
+
+        <div class="dungeon-desc">
+          Completa todos os testes para desbloquear
+          o herói que representa a tua visão.
+        </div>
+
+        <a href="login.html"
+          class="btn-dungeon"
+          style="
+          --card-btn:rgba(124,58,237,0.08);
+          --card-btn-border:rgba(124,58,237,0.2);
+          --card-btn-color:#7c3aed;">
+
+          <i class="fa-solid fa-lock"></i>
+          Bloqueado
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+  </section>
+
+</main>
+
+<!-- ═══════ FOOTER ═══════ -->
+  <footer>
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">
+          
+          ColorSight
+        </div>
+        <p class="footer-about">A tua percepção visual é extraordinária e envolvente. Descobrindo que és daltónico abre-se um mundo novo de compreensão.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Plataforma</h4>
+        <ul>
+          <li><a href="#">Testar Demo</a></li>
+          <li><a href="#">Tipos de Daltonismo</a></li>
+          <li><a href="#">Dungeon da Cor</a></li>
+          <li><a href="#">Herói Cromático</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Conta</h4>
+        <ul>
+          <li><a href="registo.html">Criar Conta</a></li>
+          <li><a href="login.html">Login</a></li>
+          <li><a href="#">Perfil</a></li>
+          <li><a href="#">Resultados</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Info</h4>
+        <ul>
+          <li><a href="#">Sobre Nós</a></li>
+          <li><a href="#">Privacidade</a></li>
+          <li><a href="#">Termos</a></li>
+          <li><a href="#">Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 ColorSight. Todos os direitos reservados.</span>
+      <span>Contacto: geral@tinted.pt · +351 912 345 678</span>
+    </div>
+  </footer>
+
+
+<script type="module" src="../JS/VIEWS/PaginaPosLogin.js"></script>
+</body>
+</html>

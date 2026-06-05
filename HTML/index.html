@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ColorSight – A tua Visão Merece uma Resposta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<link rel="stylesheet" href="../CSS/index.css"/>
+  <style>
+  </style>
+</head>
+<body>
+
+  <!-- ═══════ NAV ═══════ -->
+  <nav>
+    <a href="index.html" class="nav-logo">
+      
+      ColorSight
+    </a>
+    <div class="nav-links">
+      <a href="#testar">Testar Demo</a>
+      <a href="sobrenos.html">Sobre Nós</a>
+      <a href="registo.html">Registo</a>
+      <a href="login.html" class="nav-cta">Login</a>
+    </div>
+  </nav>
+
+  <!-- ═══════ HERO ═══════ -->
+  <section class="hero" id="hero">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      Diagnóstico de daltonismo gratuito
+    </div>
+
+    <h1>A tua Visão Merece<br/>uma <span>Resposta.</span></h1>
+
+    <p>Tens daltonismo e queres perceber o impacto na tua vida? O ColorSight guia-te por um diagnóstico preciso, revela o teu herói cromático e acompanha-te nessa jornada.</p>
+
+    <div class="hero-btns">
+      <a href="registo.html" class="btn-primary">
+        <i class="fa-solid fa-user-plus"></i> Criar Conta Grátis
+      </a>
+      <a href="login.html" class="btn-ghost">
+        <i class="fa-solid fa-arrow-right-to-bracket"></i> Fazer Login
+      </a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-value">+320<span>M</span></div>
+        <div class="stat-label">pessoas com daltonismo<br/>no mundo</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value"><span>1</span> em 12</div>
+        <div class="stat-label">homens afetados<br/>por algum tipo</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">5<span>min</span></div>
+        <div class="stat-label">para completar<br/>o diagnóstico</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">100<span>%</span></div>
+        <div class="stat-label">gratuito, sem<br/>cartão de crédito</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ TESTE / ISHIHARA ═══════ -->
+  <section class="test-section" id="testar">
+    <div class="test-inner">
+      <div class="test-content">
+        <div class="section-tag">Diagnóstico</div>
+        <h2>Consegues ver<br/>uma cor diferente?</h2>
+        <p>Encontra o círculo diferente dos outros. Para muitas pessoas com daltonismo este simples desafio muda tudo — e pode ser o primeiro sinal de algo que nunca tinhas percebido.</p>
+
+        <div class="stat-callout">
+          <div class="stat-callout-value">+320M</div>
+          <div class="stat-callout-text">de pessoas com daltonismo<br/>no mundo inteiro</div>
+        </div>
+
+        <a href="registo.html" class="btn-primary" style="display:inline-flex;">
+          <i class="fa-solid fa-eye"></i> Fazer Diagnóstico Completo
+        </a>
+      </div>
+
+      <div class="ishihara-wrap reveal">
+        <div class="ishihara-grid" id="ishiharaGrid"></div>
+        <p class="ishihara-caption">
+          Este é apenas um teste indicativo. Para um diagnóstico completo,
+          <a href="registo.html">regista-te e acede a todos os níveis</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ TIPOS DE DALTONISMO ═══════ -->
+  <section id="tipos">
+    <div class="types-section">
+      <div class="section-center reveal">
+        <div class="section-tag">Conhecimento</div>
+        <h2 class="section-title">Conheça os tipos de <span>daltonismos</span></h2>
+        <p class="section-sub">Cada tipo tem características únicas. O diagnóstico certo começa por entender qual te afeta.</p>
+      </div>
+
+      <div class="types-grid">
+        <div class="type-card reveal" style="--card-accent: #e85d5d;">
+          <div class="type-dots">
+            <div class="type-dot" style="background:#e85d5d;"></div>
+            <div class="type-dot" style="background:#c44e4e;"></div>
+            <div class="type-dot" style="background:#a34040;"></div>
+          </div>
+          <div class="type-name">Protanomalia</div>
+          <div class="type-pct" style="color:#e85d5d;">1%</div>
+          <div class="type-desc">Dificuldade em distinguir tons de vermelho. Origina-se numa disfunção nos fotorreceptores — os cones de cor vermelha.</div>
+        </div>
+
+        <div class="type-card reveal reveal-delay-1" style="--card-accent: #f5a623;">
+          <div class="type-dots">
+            <div class="type-dot" style="background:#f5a623;"></div>
+            <div class="type-dot" style="background:#d48c1b;"></div>
+            <div class="type-dot" style="background:#b37514;"></div>
+          </div>
+          <div class="type-name">Deuteranomalia</div>
+          <div class="type-pct" style="color:#f5a623;">7%</div>
+          <div class="type-desc">O tipo mais comum. Origina-se nos cones verdes e afeta a discriminação entre vermelho, laranja, amarelo e verde.</div>
+        </div>
+
+        <div class="type-card reveal reveal-delay-2" style="--card-accent: #4f6bff;">
+          <div class="type-dots">
+            <div class="type-dot" style="background:#4f6bff;"></div>
+            <div class="type-dot" style="background:#3d56d4;"></div>
+            <div class="type-dot" style="background:#2b3faa;"></div>
+          </div>
+          <div class="type-name">Tritanomalia</div>
+          <div class="type-pct" style="color:#4f6bff;">0.01%</div>
+          <div class="type-desc">Para dificuldades em distinguir o azul do verde e o amarelo do vermelho. Afeta os cones azuis, sendo muito raro.</div>
+        </div>
+
+        <div class="type-card reveal reveal-delay-3" style="--card-accent: #888;">
+          <div class="type-dots">
+            <div class="type-dot" style="background:#888;"></div>
+            <div class="type-dot" style="background:#aaa;"></div>
+            <div class="type-dot" style="background:#ccc;"></div>
+          </div>
+          <div class="type-name">Monocromatismo</div>
+          <div class="type-pct" style="color:#aaa;">0.003%</div>
+          <div class="type-desc">Plena ausência de perceção de cor. Muito raro. Pode incluir Acromatopsia e fotossensibilidade fora do normal.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ HOW IT WORKS ═══════ -->
+  <section class="how-section">
+    <div class="how-inner">
+      <div class="section-center reveal">
+        <div class="section-tag">Plataforma</div>
+        <h2 class="section-title">Entra e revela o teu <span>Herói</span></h2>
+        <p class="section-sub">Três passos simples para descobrires o teu herói cromático único, baseado no teu diagnóstico.</p>
+      </div>
+
+      <div class="how-grid">
+        <div class="steps">
+          <div class="step reveal">
+            <div class="step-left">
+              <div class="step-num">01</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-content">
+              <div class="step-title">Cria a tua Conta</div>
+              <div class="step-desc">Registo gratuito em menos de 1 minuto. Sem cartão de crédito, sem compromissos. A tua conta fica permanentemente associada ao teu herói.</div>
+            </div>
+          </div>
+
+          <div class="step reveal reveal-delay-1">
+            <div class="step-left">
+              <div class="step-num">02</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-content">
+              <div class="step-title">Completa os Minijogos</div>
+              <div class="step-desc">4 testes interativos e científicos que avaliam a tua perceção cromática de forma lúdica e envolvente. Demora cerca de 5 minutos.</div>
+            </div>
+          </div>
+
+          <div class="step reveal reveal-delay-2">
+            <div class="step-left">
+              <div class="step-num">03</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-content">
+              <div class="step-title">Recebe o teu Herói</div>
+              <div class="step-desc">Com base no diagnóstico, o ColorSight gera o teu herói único — um avatar que representa visualmente a tua visão cromática. Partilha com orgulho.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-illustration reveal">
+          <div class="illustration-card float-anim">
+            <div class="floating-chip chip-top">
+              <i class="fa-solid fa-shield-halved chip-icon"></i>
+              <span>Diagnóstico Completo</span>
+            </div>
+
+            <div class="hero-svg-wrap">
+
+                <div class="hero-figure">
+  <img src="../IMG/silhuetaheroi.png" alt="Herói ColorSight">
+</div>
+             
+            </div>
+
+            <div class="floating-chip chip-bot">
+              <i class="fa-solid fa-palette chip-icon"></i>
+              <span>Herói Cromático Gerado</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:56px; text-align:center;">
+        <a href="login.html" class="btn-primary">
+          <i class="fa-solid fa-arrow-right-to-bracket"></i> Fazer Login
+        </a>
+        <p style="margin-top:16px;font-size:0.82rem;color:var(--text-muted);">
+          Se já conheces o teu tipo de daltonismo, faz login e ostentas com orgulho o teu herói,<br/>designando pelo teu tipo de daltonismo.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ DUNGEON ═══════ -->
+  <section>
+    <div class="dungeon-section">
+      <div class="section-center reveal">
+        <div class="section-tag">Minijogos</div>
+        <h2 class="section-title">Explora o Dungeon <span>da Cor</span></h2>
+        <p class="section-sub">Ao fazeres login tens acesso a todos os níveis. Cada minijogo é uma etapa do teu diagnóstico cromático.</p>
+      </div>
+
+      <div class="dungeon-grid">
+        <div class="dungeon-card reveal" style="--card-glow: rgba(0,212,255,0.2);">
+          <div class="dungeon-card-glow"></div>
+          <div class="dungeon-icon" style="--card-icon-bg:rgba(0,212,255,0.1);--card-icon-border:rgba(0,212,255,0.25);color:#00d4ff;">
+            <i class="fa-solid fa-eye"></i>
+          </div>
+          <div class="dungeon-level" style="color:#00d4ff;">Nível 1 · Disponível</div>
+          <div class="dungeon-title">Identificar as Cores</div>
+          <div class="dungeon-desc">O primeiro desafio. Identifica tons e gradientes de cor em tempo real. Começa aqui a tua jornada cromática.</div>
+          <a href="login.html" class="btn-dungeon" style="--card-btn:rgba(0,212,255,0.1);--card-btn-border:rgba(0,212,255,0.3);--card-btn-color:#00d4ff;--card-btn-hover:rgba(0,212,255,0.2);">
+            <i class="fa-solid fa-play"></i> Começar
+          </a>
+        </div>
+
+        <div class="dungeon-card locked reveal reveal-delay-1" style="--card-glow:rgba(245,166,35,0.15);">
+          <div class="dungeon-card-glow"></div>
+          <div class="dungeon-lock"><i class="fa-solid fa-lock"></i></div>
+          <div class="dungeon-icon" style="--card-icon-bg:rgba(245,166,35,0.1);--card-icon-border:rgba(245,166,35,0.25);color:#f5a623;">
+            <i class="fa-solid fa-circle-half-stroke"></i>
+          </div>
+          <div class="dungeon-level" style="color:#f5a623;">Nível 2 · Bloqueado</div>
+          <div class="dungeon-title">Distinguir Padrões</div>
+          <div class="dungeon-desc">Completa o Nível 1 para desbloquear. Analisa padrões complexos e descobre como a tua visão os interpreta.</div>
+          <a href="login.html" class="btn-dungeon" style="--card-btn:rgba(245,166,35,0.08);--card-btn-border:rgba(245,166,35,0.2);--card-btn-color:#f5a623;">
+            <i class="fa-solid fa-lock"></i> Bloqueado
+          </a>
+        </div>
+
+        <div class="dungeon-card locked reveal reveal-delay-2" style="--card-glow:rgba(232,93,93,0.15);">
+          <div class="dungeon-card-glow"></div>
+          <div class="dungeon-lock"><i class="fa-solid fa-lock"></i></div>
+          <div class="dungeon-icon" style="--card-icon-bg:rgba(232,93,93,0.1);--card-icon-border:rgba(232,93,93,0.25);color:#e85d5d;">
+            <i class="fa-solid fa-palette"></i>
+          </div>
+          <div class="dungeon-level" style="color:#e85d5d;">Nível 3 · Bloqueado</div>
+          <div class="dungeon-title">Mistura de Cores</div>
+          <div class="dungeon-desc">O desafio final do diagnóstico. Testa a tua perceção espectral e obtém o resultado definitivo do teu tipo.</div>
+          <a href="login.html" class="btn-dungeon" style="--card-btn:rgba(232,93,93,0.08);--card-btn-border:rgba(232,93,93,0.2);--card-btn-color:#e85d5d;">
+            <i class="fa-solid fa-lock"></i> Bloqueado
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ FAQ ═══════ -->
+  <section>
+    <div class="faq-section">
+      <div class="section-center reveal">
+        <div class="section-tag">Dúvidas</div>
+        <h2 class="section-title">Perguntas <span>Frequentes</span></h2>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Este diagnóstico substitui uma consulta médica?
+            <span class="faq-icon"><i class="fa-solid fa-chevron-down"></i></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Não. O ColorSight oferece um diagnóstico indicativo, interativo e educativo. Para um diagnóstico clínico oficial, consulta sempre um oftalmologista qualificado. O nosso objetivo é sensibilizar e educar, não substituir cuidados de saúde.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            É completamente gratuito?
+            <span class="faq-icon"><i class="fa-solid fa-chevron-down"></i></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Sim. O registo e o diagnóstico completo são totalmente gratuitos. Não precisas de cartão de crédito nem de qualquer método de pagamento. Acedes a todos os níveis do dungeon sem qualquer custo.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Quanto tempo demora o diagnóstico?
+            <span class="faq-icon"><i class="fa-solid fa-chevron-down"></i></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Aproximadamente 5 minutos para completar os 4 minijogos de diagnóstico. Podes pausar a qualquer momento e retomar mais tarde — o teu progresso fica guardado.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Os meus dados estão guardados em segurança?
+            <span class="faq-icon"><i class="fa-solid fa-chevron-down"></i></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Sim. O teu perfil e resultados ficam guardados na tua conta pessoal e nunca são partilhados com terceiros. Cumprimos o RGPD e as melhores práticas de privacidade de dados.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Posso refazer o diagnóstico?
+            <span class="faq-icon"><i class="fa-solid fa-chevron-down"></i></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Sim! Podes refazer o diagnóstico sempre que quiseres e comparar os resultados ao longo do tempo. É útil para acompanhar a evolução da tua perceção cromática.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ CTA ═══════ -->
+  <section class="cta-section">
+    <div class="cta-card reveal">
+      <h2>Gere o teu Herói</h2>
+      <p>Registo gratuito, sem qualquer tipo de pagamento. Descobre o teu tipo de daltonismo e recebe o teu herói cromático único.</p>
+      <div class="cta-btns">
+        <a href="registo.html" class="btn-primary">
+          <i class="fa-solid fa-rocket"></i> Criar Conta Grátis
+        </a>
+      </div>
+      <p class="cta-note">Já tens conta? <a href="login.html">Fazer Login</a></p>
+    </div>
+  </section>
+
+  <!-- ═══════ FOOTER ═══════ -->
+  <footer>
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">
+          
+          ColorSight
+        </div>
+        <p class="footer-about">A tua percepção visual é extraordinária e envolvente. Descobrindo que és daltónico abre-se um mundo novo de compreensão.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Plataforma</h4>
+        <ul>
+          <li><a href="#">Testar Demo</a></li>
+          <li><a href="#">Tipos de Daltonismo</a></li>
+          <li><a href="#">Dungeon da Cor</a></li>
+          <li><a href="#">Herói Cromático</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Conta</h4>
+        <ul>
+          <li><a href="registo.html">Criar Conta</a></li>
+          <li><a href="login.html">Login</a></li>
+          <li><a href="#">Perfil</a></li>
+          <li><a href="#">Resultados</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Info</h4>
+        <ul>
+          <li><a href="#">Sobre Nós</a></li>
+          <li><a href="#">Privacidade</a></li>
+          <li><a href="#">Termos</a></li>
+          <li><a href="#">Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 ColorSight. Todos os direitos reservados.</span>
+      <span>Contacto: geral@tinted.pt · +351 912 345 678</span>
+    </div>
+  </footer>
+
+  <script>
+    /* ── Ishihara SVG plates ── */
+    const grid = document.getElementById('ishiharaGrid');
+    const plates = [
+      { bg:'#2a9d8f', odd:'#e9c46a', rows:4, oddIdx:7 },
+      { bg:'#e76f51', odd:'#264653', rows:4, oddIdx:3 },
+      { bg:'#457b9d', odd:'#a8dadc', rows:4, oddIdx:11 },
+      { bg:'#6a4c93', odd:'#c77dff', rows:4, oddIdx:5 },
+      { bg:'#2d6a4f', odd:'#b7e4c7', rows:4, oddIdx:9 },
+      { bg:'#d62828', odd:'#f4a261', rows:4, oddIdx:2 },
+      { bg:'#3d405b', odd:'#81b29a', rows:4, oddIdx:14 },
+      { bg:'#264653', odd:'#e9c46a', rows:4, oddIdx:6 },
+      { bg:'#1d3557', odd:'#a8dadc', rows:4, oddIdx:0 },
+      { bg:'#6d6875', odd:'#ffb3c6', rows:4, oddIdx:13 },
+    ];
+
+    plates.forEach((p, i) => {
+      const div = document.createElement('div');
+      div.className = 'dot-group';
+
+      const size = 300;
+      const canvas = document.createElement('canvas');
+      canvas.width = canvas.height = size;
+      const ctx = canvas.getContext('2d');
+
+      /* fill bg */
+      ctx.fillStyle = p.bg;
+      ctx.beginPath();
+      ctx.arc(size/2, size/2, size/2, 0, Math.PI*2);
+      ctx.fill();
+
+      /* noise dots */
+      const N = 120;
+      for (let d = 0; d < N; d++) {
+        const angle = Math.random()*Math.PI*2;
+        const r = Math.sqrt(Math.random()) * (size/2 - 12);
+        const x = size/2 + r*Math.cos(angle);
+        const y = size/2 + r*Math.sin(angle);
+        const radius = 4 + Math.random()*7;
+        const isOdd = d === p.oddIdx;
+        ctx.beginPath();
+        ctx.arc(x, y, radius, 0, Math.PI*2);
+        ctx.fillStyle = isOdd ? p.odd : lightenDarken(p.bg, (Math.random()-0.5)*60);
+        ctx.fill();
+      }
+
+      div.appendChild(canvas);
+      grid.appendChild(div);
+    });
+
+    function lightenDarken(hex, amt) {
+      let col = hex.replace('#','');
+      let num = parseInt(col, 16);
+      let r = Math.min(255, Math.max(0, (num >> 16) + amt));
+      let g = Math.min(255, Math.max(0, ((num >> 8) & 0xff) + amt));
+      let b = Math.min(255, Math.max(0, (num & 0xff) + amt));
+      return `rgb(${r},${g},${b})`;
+    }
+
+    /* ── FAQ toggle ── */
+    function toggleFaq(btn) {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    }
+
+    /* ── Scroll reveal ── */
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

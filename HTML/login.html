@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ColorSight — Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Exo+2:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../CSS/index.css"/>
+
+</head>
+<body>
+
+
+  <!-- ═══════ NAV ═══════ -->
+  <nav>
+    <a href="index.html" class="nav-logo">
+      
+      ColorSight
+    </a>
+    <div class="nav-links">
+      <a href="#testar">Testar Demo</a>
+      <a href="sobrenos.html">Sobre Nós</a>
+      <a href="registo.html">Registo</a>
+      <a href="login.html" class="nav-cta">Login</a>
+    </div>
+  </nav>
+
+
+<!-- CONTEÚDO -->
+<div class="page">
+  <div class="auth-card">
+
+    <!-- ESQUERDA -->
+    <div class="auth-left">
+      <div>
+        <div class="auth-badge">
+          <span class="auth-badge-dot"></span>
+          Diagnóstico Visual
+        </div>
+        <div class="auth-left-text">
+          <h2>Bem-vindo de<br/><span>volta, Herói.</span></h2>
+          <p>A tua jornada de autoconhecimento visual continua aqui. Acede à tua conta e descobre o que o ColorSight tem para ti.</p>
+        </div>
+      </div>
+
+      <div class="auth-img">
+        <img src="../IMG/imagemLogin.png" alt="ColorSight Herói"/>
+      </div>
+
+      <div class="auth-stats">
+        <div class="auth-stat">
+          <div class="auth-stat-val">8<span>%</span></div>
+          <div class="auth-stat-label">da população</div>
+        </div>
+        <div class="auth-stat">
+          <div class="auth-stat-val">4<span>+</span></div>
+          <div class="auth-stat-label">tipos de visão</div>
+        </div>
+        <div class="auth-stat">
+          <div class="auth-stat-val">100<span>%</span></div>
+          <div class="auth-stat-label">gratuito</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DIREITA -->
+    <div class="auth-right">
+      <div class="auth-right-header">
+        <h1>Iniciar Sessão</h1>
+        <p>Introduz as tuas credenciais para continuar</p>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <div class="input-wrap">
+          <span class="icon"></span>
+          <input id="email" type="email" placeholder="aventureiro@gmail.com"/>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Palavra-passe</label>
+        <div class="input-wrap">
+          <span class="icon"></span>
+          <input id="password" type="password" placeholder="••••••••"/>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label class="remember-row">
+          
+        </label>
+        
+      </div>
+
+      
+
+      <button id="btn-entrar" class="btn-enter" type="button">Entrar &nbsp;→</button>
+
+      <div class="or-divider">ou</div>
+
+      <p class="switch-link">Não tens conta? <a href="registo.html">Cria uma agora</a></p>
+    </div>
+
+  </div>
+</div>
+
+<!-- Mensagens feedback -->
+      <div id="msg-erro" class="msg msg-erro">⚠ <span></span></div>
+      <div id="msg-sucesso" class="msg msg-sucesso">✓ <span></span></div>
+
+  <!-- ═══════ FOOTER ═══════ -->
+  <footer>
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">
+          
+          ColorSight
+        </div>
+        <p class="footer-about">A tua percepção visual é extraordinária e envolvente. Descobrindo que és daltónico abre-se um mundo novo de compreensão.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Plataforma</h4>
+        <ul>
+          <li><a href="#">Testar Demo</a></li>
+          <li><a href="#">Tipos de Daltonismo</a></li>
+          <li><a href="#">Dungeon da Cor</a></li>
+          <li><a href="#">Herói Cromático</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Conta</h4>
+        <ul>
+          <li><a href="registo.html">Criar Conta</a></li>
+          <li><a href="login.html">Login</a></li>
+          <li><a href="#">Perfil</a></li>
+          <li><a href="#">Resultados</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Info</h4>
+        <ul>
+          <li><a href="#">Sobre Nós</a></li>
+          <li><a href="#">Privacidade</a></li>
+          <li><a href="#">Termos</a></li>
+          <li><a href="#">Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 ColorSight. Todos os direitos reservados.</span>
+      <span>Contacto: geral@tinted.pt · +351 912 345 678</span>
+    </div>
+  </footer>
+
+<!-- JS como módulo ES6 -->
+<script type="module" src="../JS/VIEWS/login.js"></script>
+</body>
+</html>

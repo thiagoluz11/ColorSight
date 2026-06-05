@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ColorSight – A tua Visão Merece uma Resposta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<link rel="stylesheet" href="../CSS/style.css"/>
+  <style>
+  </style>
+</head>
+<body>
+
+  <!-- ═══════ NAV ═══════ -->
+  <nav>
+    <a href="#" class="nav-logo">
+      
+      ColorSight
+    </a>
+    <div class="nav-links">
+      <a href="PaginaPosLogin.html">Home</a>
+      <a href="sobrenos.html">Sobre Nós</a>
+      <a href="">Chat Bot</a>
+      <a href="perfil.html" class="nav-cta">Perfil</a>
+    </div>
+  </nav>
+
+
+  <main class="dashboard-profile">
+
+  <!-- SIDEBAR -->
+  <aside class="dashboard-sidebar">
+
+    <div class="dashboard-logo">
+      
+      <!-- <span>ColorSight</span> -->
+    </div>
+
+    <div class="dashboard-user">
+      <div class="dashboard-user-avatar">
+        <i class="fa-solid fa-user"></i>
+      </div>
+
+      <div>
+  <h3 id="dashboard-user-name"></h3>
+  <span id="dashboard-user-status">Conta ativa</span>
+</div>
+    </div>
+
+    <nav class="dashboard-menu">
+
+      <a href="#" class="dashboard-link active">
+        <i class="fa-solid fa-user"></i>
+        Perfil
+      </a>
+
+      <a href="#" class="dashboard-link">
+        <i class="fa-solid fa-gear"></i>
+        Editar Dados
+      </a>
+
+      <a href="#" class="dashboard-link logout-link">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        Terminar Sessão
+      </a>
+
+    </nav>
+
+  </aside>
+
+  <!-- CONTENT -->
+  <section class="dashboard-content">
+
+    <!-- HEADER -->
+    <div class="dashboard-header">
+
+      <div>
+        <span class="section-tag">Dashboard</span>
+        <h1>O teu Perfil</h1>
+      </div>
+
+      <button class="dashboard-edit-btn">
+        Editar Perfil
+      </button>
+
+    </div>
+
+    <!-- CARDS -->
+    <div class="dashboard-cards">
+
+      <!-- CARD 1 -->
+      <div class="dashboard-card">
+
+        <div class="dashboard-card-icon">
+          <i class="fa-solid fa-user"></i>
+        </div>
+
+        <span>Nome</span>
+        <h3 id="profile-name"></h3>
+
+      </div>
+
+      <!-- CARD 2 -->
+      <div class="dashboard-card">
+
+        <div class="dashboard-card-icon">
+          <i class="fa-solid fa-envelope"></i>
+        </div>
+
+        <span>Email</span>
+        <h2 id="profile-email"></h2>
+
+      </div>
+
+      <!-- CARD 3 -->
+      <div class="dashboard-card">
+
+        <div class="dashboard-card-icon">
+          <i class="fa-solid fa-shield"></i>
+        </div>
+
+        <span>Estado</span>
+        <h2>Conta ativa</h2>
+
+      </div>
+
+    </div>
+
+    <!-- EDITAR -->
+    <div class="dashboard-main-card">
+
+      <div class="dashboard-main-top">
+        <div>
+          <span class="section-tag">Conta</span>
+          <h2>Alterar informações</h2>
+        </div>
+      </div>
+<form class="dashboard-form" id="profile-form">
+
+  <div class="dashboard-input">
+    <label>Nome</label>
+    <input type="text" id="novo-nome">
+  </div>
+
+  <div class="dashboard-input">
+    <label>Email</label>
+    <input type="email" id="novo-email">
+  </div>
+
+  <div class="dashboard-input">
+    <label>Password</label>
+    <input type="password" placeholder="Nova password">
+  </div>
+
+  <button type="submit" class="dashboard-save-btn">
+    Guardar Alterações
+  </button>
+
+</form>
+
+    </div>
+
+  </section>
+
+</main>
+
+
+
+<!-- ═══════ FOOTER ═══════ -->
+  <footer>
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">
+          
+          ColorSight
+        </div>
+        <p class="footer-about">A tua percepção visual é extraordinária e envolvente. Descobrindo que és daltónico abre-se um mundo novo de compreensão.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Plataforma</h4>
+        <ul>
+          <li><a href="#">Testar Demo</a></li>
+          <li><a href="#">Tipos de Daltonismo</a></li>
+          <li><a href="#">Dungeon da Cor</a></li>
+          <li><a href="#">Herói Cromático</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Conta</h4>
+        <ul>
+          <li><a href="registo.html">Criar Conta</a></li>
+          <li><a href="login.html">Login</a></li>
+          <li><a href="#">Perfil</a></li>
+          <li><a href="#">Resultados</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Info</h4>
+        <ul>
+          <li><a href="#">Sobre Nós</a></li>
+          <li><a href="#">Privacidade</a></li>
+          <li><a href="#">Termos</a></li>
+          <li><a href="#">Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 ColorSight. Todos os direitos reservados.</span>
+      <span>Contacto: geral@tinted.pt · +351 912 345 678</span>
+    </div>
+  </footer>
+
+ <script type="module" src="../JS/VIEWS/perfil.js"></script>
+  
+</body>
+</html>
