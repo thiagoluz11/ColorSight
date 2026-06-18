@@ -566,7 +566,7 @@
     .dungeon-grid {
       margin-top: 60px;
       display: grid;
-      grid-template-columns: repeat(3,1fr);
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 20px;
     }
 
@@ -863,7 +863,7 @@
       to   { background-position: 200% center; }
     }
 
-    .float-anim { animation: float 4s ease-in-out infinite; }
+
 
     /* Scroll reveal */
     .reveal {
@@ -3880,16 +3880,10 @@ body {
    ════════════════════════════════════════════════ */
 
 /* ── 1. BANNER (img solta no HTML) ── */
-.hero-img,
-body > img {
-  display: block;
-  width: calc(100% - 48px);
-  max-width: 1100px;
-  margin: 28px auto 40px;
-  border-radius: 20px;
-  object-fit: cover;
-  object-position: center top;
-  max-height: 520px;
+.hero-img {
+  width: 120%;
+  max-width: none;
+  margin-left: -10%;
 }
 
 /* ── 2. CARD SIDEBAR — todo vermelho ── */
@@ -4411,7 +4405,7 @@ nav {
   max-height: 220px;
   object-fit: contain;
   filter: drop-shadow(0 0 24px rgba(79,107,255,0.4)) drop-shadow(0 8px 32px rgba(0,0,0,0.6));
-  animation: float 4s ease-in-out infinite;
+
 }
 
 /* stats row */
@@ -4864,7 +4858,7 @@ nav {
   max-height: 200px;
   object-fit: contain;
   filter: drop-shadow(0 0 24px rgba(79,107,255,0.4)) drop-shadow(0 8px 32px rgba(0,0,0,0.6));
-  animation: float 4s ease-in-out infinite;
+
 }
 
 /* feature pills */
@@ -5093,8 +5087,98 @@ footer p {
   footer p { text-align: center; }
 }
 
+/* ─── DYNAMIC DASHBOARD UPGRADES ─── */
+.dashboard-page {
+  position: relative;
+  overflow-x: hidden;
+}
 
+/* Background Glow Orbs */
+.dashboard-bg-glows {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+.dashboard-bg-glows .glow-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(140px);
+  opacity: 0.15;
+  animation: floatGlow 12s infinite alternate ease-in-out;
+}
+.dashboard-bg-glows .glow-orb.blue {
+  top: 5%;
+  left: 10%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, #00d4ff 0%, transparent 80%);
+}
+.dashboard-bg-glows .glow-orb.purple {
+  top: 45%;
+  right: 5%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, #7c3aed 0%, transparent 80%);
+  animation-delay: -6s;
+}
+.dashboard-bg-glows .glow-orb.pink {
+  bottom: 5%;
+  left: 15%;
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, #ec4899 0%, transparent 80%);
+  animation-delay: -3s;
+}
 
+@keyframes floatGlow {
+  0% { transform: translateY(0) scale(1); }
+  100% { transform: translateY(40px) scale(1.08); }
+}
 
+/* Glassmorphic Upgrades */
+.hero-image-card {
+  backdrop-filter: blur(12px);
+  background: rgba(11, 21, 40, 0.45) !important;
+  border: 1px solid rgba(255, 255, 255, 0.07) !important;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4) !important;
+}
 
+.tests-map .dungeon-card {
+  backdrop-filter: blur(12px);
+  background: rgba(11, 21, 40, 0.55) !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+  transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.4s, border-color 0.4s;
+  z-index: 1;
+}
 
+.tests-map .dungeon-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  border-color: var(--accent) !important;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.5), 0 0 25px var(--card-glow, rgba(79, 107, 255, 0.25));
+}
+
+.tests-map .dungeon-card.locked {
+  background: rgba(11, 21, 40, 0.35) !important;
+  border-color: rgba(255, 255, 255, 0.03) !important;
+  opacity: 0.75;
+}
+
+.tests-map .dungeon-card.locked:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Path SVG animations */
+@keyframes dashflow {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+.neon-path {
+  animation: dashflow 3s linear infinite;
+  filter: drop-shadow(0 0 10px rgba(124, 58, 237, 0.7));
+}

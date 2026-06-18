@@ -1,28 +1,322 @@
 <!DOCTYPE html>
 <html lang="pt">
+
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ColorSight – A tua Visão Merece uma Resposta</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
-<link rel="stylesheet" href="../CSS/index.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="../CSS/index.css" />
   <style>
+    /* Styling for the typing indicator bounce animation */
+    .typing-dots {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 0;
+    }
+
+    .typing-dots span {
+      width: 8px;
+      height: 8px;
+      background-color: var(--text-muted);
+      border-radius: 50%;
+      display: inline-block;
+      animation: bounce 1.4s infinite ease-in-out both;
+    }
+
+    .typing-dots span:nth-child(1) {
+      animation-delay: -0.32s;
+    }
+
+    .typing-dots span:nth-child(2) {
+      animation-delay: -0.16s;
+    }
+
+    @keyframes bounce {
+
+      0%,
+      80%,
+      100% {
+        transform: translateY(0);
+      }
+
+      40% {
+        transform: translateY(-8px);
+      }
+    }
+
+    .nav-links a.active {
+      color: #fff !important;
+      font-weight: 600;
+    }
+
+    /* Main Page Layout */
+    .spectrus-page {
+      padding: 60px 24px 100px !important;
+      background: #080d1a;
+    }
+
+    .spectrus-wrapper {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid !important;
+      grid-template-columns: 360px 1fr !important;
+      gap: 32px !important;
+      align-items: start !important;
+    }
+
+    /* Left Column Styling */
+    .spectrus-left-col {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .spectrus-main-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.3;
+    }
+
+    .spectrus-main-desc {
+      font-family: 'Exo 2', sans-serif;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* Left Column Card (Spectrus Info) */
+    .spectrus-card {
+      background: #0f1629 !important;
+      border: 1px solid rgba(80, 120, 255, 0.18) !important;
+      border-radius: 16px !important;
+      padding: 24px !important;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4) !important;
+      position: sticky;
+      top: 90px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .spectrus-header {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: flex-start !important;
+      gap: 4px !important;
+      background: transparent !important;
+      padding: 0 0 16px 0 !important;
+      border-bottom: 1px solid var(--border) !important;
+    }
+
+    .spectrus-header h2 {
+      font-size: 1.8rem !important;
+      margin: 0 !important;
+      color: #fff !important;
+    }
+
+    .spectrus-header span {
+      color: #60a5fa !important;
+      font-size: 0.9rem !important;
+    }
+
+    .spectrus-card img {
+      max-height: 190px !important;
+      object-fit: contain !important;
+      margin: 8px auto !important;
+      width: auto !important;
+      display: block !important;
+    }
+
+    .spectrus-stats {
+      gap: 10px !important;
+    }
+
+    .spectrus-stat {
+      padding: 10px 14px !important;
+      gap: 10px !important;
+    }
+
+    .spectrus-stat i {
+      width: 36px !important;
+      height: 36px !important;
+      font-size: 0.95rem !important;
+    }
+
+    /* Right Column Styling */
+    .spectrus-right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      width: 100%;
+    }
+
+    /* Chat Container */
+    .chat-container {
+      background: #0f1629 !important;
+      border: 1px solid rgba(80, 120, 255, 0.18) !important;
+      border-radius: 16px !important;
+      overflow: hidden !important;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4) !important;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chat-top {
+      padding: 20px 24px !important;
+      border-bottom: 1px solid rgba(80, 120, 255, 0.18) !important;
+      background: rgba(0, 0, 0, 0.15) !important;
+    }
+
+    .chat-top h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #fff;
+      margin: 0 !important;
+    }
+
+    .chat-top span {
+      font-family: 'Exo 2', sans-serif;
+      font-size: 0.85rem;
+      color: #60a5fa !important;
+      display: block;
+      margin-top: 4px;
+    }
+
+    .chat-body {
+      padding: 24px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 20px !important;
+      height: 550px !important;
+      overflow-y: auto !important;
+      background: transparent !important;
+    }
+
+    /* Message Bubbles */
+    .message {
+      display: flex !important;
+      gap: 16px !important;
+      max-width: 85% !important;
+      align-items: flex-start !important;
+      margin-bottom: 0 !important;
+    }
+
+    .message.bot {
+      align-self: flex-start !important;
+      width: fit-content !important;
+    }
+
+    .message.user {
+      align-self: flex-end !important;
+      justify-content: flex-end !important;
+      max-width: 75% !important;
+      width: fit-content !important;
+    }
+
+    .message img {
+      width: 44px !important;
+      height: 44px !important;
+      border-radius: 50% !important;
+      border: 1px solid rgba(80, 120, 255, 0.3) !important;
+      object-fit: cover !important;
+      flex-shrink: 0 !important;
+    }
+
+    .message-content {
+      padding: 16px 20px !important;
+      border-radius: 16px !important;
+      font-family: 'Exo 2', sans-serif !important;
+      font-size: 0.95rem !important;
+      line-height: 1.6 !important;
+      color: #fff !important;
+      text-align: left !important;
+    }
+
+    .message.bot .message-content {
+      background: rgba(255, 255, 255, 0.04) !important;
+      border: 1px solid rgba(255, 255, 255, 0.06) !important;
+      border-top-left-radius: 4px !important;
+    }
+
+    .message.user .message-content {
+      background: rgba(15, 22, 41, 0.9) !important;
+      border: 1px solid rgba(80, 120, 255, 0.35) !important;
+      box-shadow: 0 0 15px rgba(80, 120, 255, 0.1) !important;
+      border-top-right-radius: 4px !important;
+    }
+
+    /* Chat Input Card */
+    .chat-input {
+      background: #0f1629 !important;
+      border: 1px solid rgba(80, 120, 255, 0.18) !important;
+      border-radius: 16px !important;
+      padding: 12px 16px !important;
+      display: flex !important;
+      align-items: center !important;
+      gap: 12px !important;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4) !important;
+      margin-top: 0 !important;
+      border-top: 1px solid rgba(80, 120, 255, 0.18) !important;
+    }
+
+    .chat-input input {
+      flex: 1 !important;
+      background: transparent !important;
+      border: none !important;
+      outline: none !important;
+      color: #fff !important;
+      font-family: 'Exo 2', sans-serif !important;
+      font-size: 0.95rem !important;
+      padding: 8px 4px !important;
+    }
+
+    .chat-input input::placeholder {
+      color: var(--text-muted) !important;
+    }
+
+    .chat-input button {
+      width: 44px !important;
+      height: 44px !important;
+      border: 1px solid rgba(80, 120, 255, 0.2) !important;
+      border-radius: 12px !important;
+      background: #080d1a !important;
+      color: #fff !important;
+      cursor: pointer !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      transition: all 0.2s ease !important;
+    }
+
+    .chat-input button:hover {
+      background: rgba(80, 120, 255, 0.1) !important;
+      border-color: rgba(80, 120, 255, 0.4) !important;
+      transform: scale(1.05) !important;
+      box-shadow: 0 0 12px rgba(80, 120, 255, 0.2) !important;
+    }
   </style>
 </head>
+
 <body>
 
   <!-- ═══════ NAV ═══════ -->
   <nav>
     <a href="#" class="nav-logo">
-      
       ColorSight
     </a>
     <div class="nav-links">
       <a href="index.html">Home</a>
       <a href="sobrenos.html">Sobre Nós</a>
-      <a href="">Chat Bot Spectrus</a>
+      <a href="ChatBot.html" class="active">Chat Bot Spectrus</a>
       <a href="perfil.html" class="nav-cta">Perfil</a>
     </div>
   </nav>
@@ -30,140 +324,86 @@
 
   <main class="spectrus-page">
 
-  <section class="spectrus-wrapper">
+    <section class="spectrus-wrapper">
 
-    <!-- LEFT -->
-    <div class="spectrus-side">
+      <!-- LEFT -->
+      <div class="spectrus-left-col">
+        <h1 class="spectrus-main-title">O teu mestre Chatbot Spectrus</h1>
+        <p class="spectrus-main-desc">Faça qualquer pergunta relacionada ao daltonismo que o mestre dominador das cores
+          irá te responder para te ajudar a compreender sobre o teu problema e melhorar a qualidade de vida</p>
 
-      <div class="spectrus-card">
+        <div class="spectrus-card">
 
-        <div class="spectrus-header">
-          <h2>Spectrus</h2>
-          <span>Mestre da Cor</span>
+          <div class="spectrus-header">
+            <h2>Spectrus</h2>
+            <span>Mestre da cor</span>
+          </div>
+
+          <img src="../IMG/Spectrus.png" alt="Spectrus">
+
+          <div class="spectrus-stats">
+
+            <div class="spectrus-stat">
+              <i class="fa-regular fa-eye"></i>
+              <div>
+                <small>O teu tipo</small>
+                <strong id="stat-user-type">Visão cromática normal</strong>
+              </div>
+            </div>
+
+            <div class="spectrus-stat">
+              <i class="fa-solid fa-users"></i>
+              <div>
+                <small>População mundial</small>
+                <strong id="stat-world-pct">92%</strong>
+              </div>
+            </div>
+
+          </div>
+
         </div>
 
-        <img src="../IMG/Spectrus.png" alt="Spectrus">
+      </div>
 
-        <div class="spectrus-stats">
+      <!-- RIGHT -->
+      <div class="spectrus-right-col">
+        <div class="chat-container">
 
-          <div class="spectrus-stat">
-            <i class="fa-solid fa-eye"></i>
+          <div class="chat-top">
             <div>
-              <small>Especialidade</small>
-              <strong>Perceção Cromática</strong>
+              <h3>Chat com Spectrus</h3>
+              <span>● online</span>
             </div>
           </div>
 
-          <div class="spectrus-stat">
-            <i class="fa-solid fa-shield"></i>
-            <div>
-              <small>Assistência</small>
-              <strong>24/7 Online</strong>
-            </div>
-          </div>
-
-          <div class="spectrus-stat">
-            <i class="fa-solid fa-wand-magic-sparkles"></i>
-            <div>
-              <small>Função</small>
-              <strong>Dicas e Ajuda</strong>
-            </div>
+          <div class="chat-body">
+            <!-- Injected dynamically via JS -->
           </div>
 
         </div>
 
+        <div class="chat-input">
+          <input type="text" placeholder="Pergunte ao Spectrus...">
+          <button>
+            <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </div>
       </div>
 
-    </div>
+    </section>
 
-    <!-- RIGHT -->
-    <div class="chat-container">
+  </main>
 
-      <div class="chat-top">
 
-        <div>
-          <h3>Chat com Spectrus</h3>
-          <span>● Online</span>
-        </div>
-
-      </div>
-
-      <div class="chat-body">
-
-        <div class="message bot">
-
-          <img src="../IMG/Spectruspfp.png">
-
-          <div class="message-content">
-            Olá 👋  
-            Sou o Spectrus.
-            Posso ajudar-te com:
-            <br><br>
-
-            • acessibilidade  
-            • filtros de cor  
-            • apps úteis  
-            • dicas para o dia a dia  
-            • conforto visual
-          </div>
-
-        </div>
-
-        <div class="message user">
-
-          <div class="message-content">
-            Quais são as melhores apps para identificar cores?
-          </div>
-
-        </div>
-
-        <div class="message bot">
-
-          <img src="../IMG/Spectruspfp.png">
-
-          <div class="message-content">
-
-            Algumas das melhores apps:
-
-            <br><br>
-
-            • Color Blind Pal  
-            • Seeing AI  
-            • Color Name AR  
-            • CVSimulator
-
-          </div>
-
-        </div>
-
-      </div>
-
-      <div class="chat-input">
-
-        <input type="text" placeholder="Pergunte ao Spectrus...">
-
-        <button>
-          <i class="fa-solid fa-paper-plane"></i>
-        </button>
-
-      </div>
-
-    </div>
-
-  </section>
-
-</main>
-
-  
-<!-- ═══════ FOOTER ═══════ -->
+  <!-- ═══════ FOOTER ═══════ -->
   <footer>
     <div class="footer-top">
       <div>
         <div class="footer-logo">
-          
           ColorSight
         </div>
-        <p class="footer-about">A tua percepção visual é extraordinária e envolvente. Descobrindo que és daltónico abre-se um mundo novo de compreensão.</p>
+        <p class="footer-about">A tua percepção visual é extraordinária e envolvente. Descobrindo que és daltónico
+          abre-se um mundo novo de compreensão.</p>
       </div>
       <div class="footer-col">
         <h4>Plataforma</h4>
@@ -200,7 +440,8 @@
     </div>
   </footer>
 
-
-  
+  <script type="module" src="../JS/navbar.js"></script>
+  <script type="module" src="../JS/VIEWS/chatbot.js"></script>
 </body>
+
 </html>

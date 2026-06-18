@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ColorSight — Nível 3 · Farnsworth D-15</title>
+  <meta name="description" content="Teste clínico de ordenação de cores baseado no Farnsworth D-15." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="../CSS/index.css" />
+  <link rel="stylesheet" href="../CSS/style.css" />
+  <style>
+    /* ── PAGE LAYOUT ── */
+    .diag-page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 120px 24px 80px;
+    }
+
+    /* ── PROGRESS ── */
+    .diag-progress-wrap {
+      width: 100%;
+      max-width: 760px;
+      margin-bottom: 28px;
+    }
+
+    .diag-progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .diag-progress-label {
+      font-family: 'Exo 2', sans-serif;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      letter-spacing: 0.5px;
+    }
+
+    .diag-progress-count {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.78rem;
+      color: var(--accent);
+    }
+
+    .diag-progress-bar {
+      height: 4px;
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .diag-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      border-radius: 99px;
+      transition: width 0.4s ease;
+      width: 0%;
+    }
+
+    /* ── CARD ── */
+    .diag-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px 32px 32px;
+      width: 100%;
+      max-width: 760px;
+      box-shadow: 0 0 60px rgba(79, 107, 255, 0.08);
+    }
+
+    /* ── INSTRUÇÃO ── */
+    .instrucao-wrap {
+      background: rgba(79, 107, 255, 0.06);
+      border: 1px solid rgba(79, 107, 255, 0.15);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 28px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .instrucao-icon {
+      color: var(--accent);
+      font-size: 1rem;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    #instrucao-dinâmica {
+      font-family: 'Exo 2', sans-serif;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ── ÂNCORA ── */
+    .ancora-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .ancora-label {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.62rem;
+      letter-spacing: 2px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .ancora-arrow {
+      font-family: 'Exo 2', sans-serif;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* ── SEQUÊNCIA (onde o utilizador ordena) ── */
+    .sequencia-label {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.62rem;
+      letter-spacing: 2px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sequencia-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    /* ── BANDEJA (fichas por colocar) ── */
+    .bandeja-label {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.62rem;
+      letter-spacing: 2px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      margin-top: 24px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bandeja-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    /* ── FICHAS CONTAINER ── */
+    #sequencia,
+    #bandeja {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-height: 68px;
+      padding: 10px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 2px dashed rgba(79, 107, 255, 0.15);
+      border-radius: 14px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    #sequencia:has(.drag-over),
+    #bandeja.drag-over-zone {
+      border-color: rgba(79, 107, 255, 0.4);
+      background: rgba(79, 107, 255, 0.05);
+    }
+
+    /* ── FICHA ── */
+    .ficha {
+      width: 52px;
+      height: 52px;
+      border-radius: 10px;
+      border: 2.5px solid rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+      position: relative;
+      transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+      user-select: none;
+      flex-shrink: 0;
+    }
+
+    .ficha:hover:not(.ancora) {
+      transform: scale(1.1) translateY(-3px);
+      border-color: rgba(255, 255, 255, 0.6);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+      z-index: 10;
+    }
+
+    .ficha:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .ficha.ancora {
+      cursor: default;
+      border-color: rgba(255, 255, 255, 0.5);
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.15);
+    }
+
+    .ficha.a-arrastar {
+      opacity: 0.4;
+      transform: scale(0.95);
+    }
+
+    .ficha-num {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      pointer-events: none;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    }
+
+    /* ── SLOT VAZIO ── */
+    .ficha-slot.vazio {
+      width: 52px;
+      height: 52px;
+      border-radius: 10px;
+      border: 2px dashed rgba(79, 107, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .ficha-slot.vazio.drag-over,
+    .ficha.drag-over {
+      border-color: rgba(79, 107, 255, 0.7) !important;
+      background: rgba(79, 107, 255, 0.12) !important;
+      box-shadow: 0 0 0 2px rgba(79, 107, 255, 0.3);
+    }
+
+    .slot-num {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.55rem;
+      color: rgba(79, 107, 255, 0.4);
+    }
+
+    /* ── BOTÃO CONFIRMAR ── */
+    .btn-confirmar {
+      width: 100%;
+      margin-top: 24px;
+      padding: 15px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff;
+      font-family: 'Exo 2', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-confirmar:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-confirmar:not(:disabled):hover {
+      opacity: 0.88;
+      transform: translateY(-1px);
+    }
+
+    /* ── INTRO ── */
+    .diag-intro {
+      width: 100%;
+      max-width: 680px;
+      text-align: center;
+    }
+
+    .diag-intro-badge {
+      display: inline-block;
+      background: rgba(79, 107, 255, 0.15);
+      border: 1px solid rgba(79, 107, 255, 0.3);
+      border-radius: 20px;
+      padding: 4px 16px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.7rem;
+      color: var(--accent);
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+    }
+
+    .diag-clinical-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(34, 197, 94, 0.08);
+      border: 1px solid rgba(34, 197, 94, 0.25);
+      border-radius: 20px;
+      padding: 6px 14px;
+      font-family: 'Exo 2', sans-serif;
+      font-size: 0.78rem;
+      color: #22c55e;
+      margin-bottom: 24px;
+    }
+
+    .diag-intro-icon {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: rgba(79, 107, 255, 0.1);
+      border: 1.5px solid rgba(79, 107, 255, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: var(--accent);
+      margin: 0 auto 28px;
+    }
+
+    .diag-intro h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--text-main);
+      margin-bottom: 16px;
+    }
+
+    .diag-intro p {
+      font-family: 'Exo 2', sans-serif;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      max-width: 520px;
+      margin: 0 auto 12px;
+    }
+
+    .diag-intro-rules {
+      background: rgba(79, 107, 255, 0.06);
+      border: 1px solid rgba(79, 107, 255, 0.15);
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin: 24px 0 32px;
+      text-align: left;
+    }
+
+    .diag-intro-rules li {
+      font-family: 'Exo 2', sans-serif;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+      list-style: none;
+      padding-left: 4px;
+    }
+
+    .diag-intro-rules li::before {
+      content: '→ ';
+      color: var(--accent);
+    }
+
+    /* ── PREVIEW DE FICHAS NA INTRO ── */
+    .fichas-preview {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 20px 0;
+    }
+
+    .preview-ficha {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .preview-ficha span {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.5rem;
+      font-weight: 700;
+    }
+
+    .diag-btn-start {
+      display: inline-block;
+      padding: 15px 48px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff;
+      font-family: 'Exo 2', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+
+    .diag-btn-start:hover {
+      opacity: 0.88;
+      transform: translateY(-1px);
+    }
+
+    /* ── ACESSIBILIDADE: aviso para daltonismo ── */
+    .a11y-note {
+      font-family: 'Exo 2', sans-serif;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      opacity: 0.7;
+    }
+
+    /* ── LOADING ── */
+    #loading-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--bg-main, #080d1a);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      gap: 20px;
+    }
+
+    #loading-overlay.visible {
+      display: flex;
+    }
+
+    .loading-spinner {
+      width: 60px;
+      height: 60px;
+      border: 3px solid rgba(79, 107, 255, 0.2);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .loading-text {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1rem;
+      color: var(--accent);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .diag-card {
+        padding: 24px 16px;
+      }
+
+      .ficha,
+      .ficha-slot.vazio {
+        width: 44px;
+        height: 44px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="loading-overlay">
+    <div class="loading-spinner"></div>
+    <p class="loading-text">A calcular o teu herói...</p>
+  </div>
+
+  <nav>
+    <a href="PaginaPosLogin.html" class="nav-logo">ColorSight</a>
+    <div class="nav-links">
+      <a href="PaginaPosLogin.html">Home</a>
+      <a href="sobrenos.html">Sobre Nós</a>
+      <a href="ChatBot.html">Chat Bot</a>
+      <a href="perfil.html" class="nav-cta">Perfil</a>
+    </div>
+  </nav>
+
+  <main class="diag-page">
+
+    <!-- ══ INTRO ══ -->
+    <div class="diag-intro" id="diag-intro">
+      <div class="diag-intro-badge">NÍVEL 3 DE 3 · ÚLTIMO</div>
+      <div class="diag-clinical-badge">
+        <i class="fa-solid fa-microscope"></i>
+        Baseado no Farnsworth D-15 (1947)
+      </div>
+      <div class="diag-intro-icon"><i class="fa-solid fa-palette"></i></div>
+      <h1>Ordenação de Cores</h1>
+      <p>Este teste é baseado no <strong>Farnsworth D-15</strong>, um teste clínico validado usado em contextos médicos
+        e na investigação oftalmológica desde 1947.</p>
+      <p>Vais ver <strong>15 fichas coloridas</strong>. A tua tarefa é ordená-las por <strong>semelhança de cor</strong>: escolhe a ficha mais parecida com a âncora (Ficha 1) e coloca-a ao lado; depois escolhe a mais parecida com essa segunda ficha, e assim sucessivamente, criando uma transição suave de cores.</p>
+
+      <!-- Preview das fichas -->
+      <div class="fichas-preview" aria-hidden="true" id="fichas-preview"></div>
+
+      <div class="diag-intro-rules">
+        <ul>
+          <li>A ficha <strong>nº 1</strong> é a âncora — está fixa no início</li>
+          <li><strong>Clica</strong> numa ficha para a adicionar à sequência</li>
+          <li><strong>Arrasta</strong> para reordenar ou mudar de posição</li>
+          <li>Ordena as fichas de forma a obter uma transição de cores o mais suave e gradual possível</li>
+          <li>Quando terminares, clica em <strong>Confirmar Ordem</strong></li>
+        </ul>
+      </div>
+      <button class="diag-btn-start" id="btn-iniciar">Começar Nível 3 →</button>
+      <p class="a11y-note">
+        <i class="fa-solid fa-universal-access"></i>
+        As fichas móveis não contêm números na frente para manter a integridade clínica do teste, mas preservam etiquetas de acessibilidade para leitores de ecrã.
+      </p>
+    </div>
+
+    <!-- ══ TESTE ══ -->
+    <div id="diag-teste" style="display:none; width:100%; max-width:760px;">
+
+      <!-- Progress -->
+      <div class="diag-progress-wrap">
+        <div class="diag-progress-meta">
+          <span class="diag-progress-label">Nível 3 · Farnsworth D-15</span>
+          <span class="diag-progress-count" id="prog-label">0 / 14 fichas colocadas</span>
+        </div>
+        <div class="diag-progress-bar">
+          <div class="diag-progress-fill" id="prog-fill"></div>
+        </div>
+      </div>
+
+      <div class="diag-card">
+
+        <!-- Instrução dinâmica -->
+        <div class="instrucao-wrap">
+          <i class="fa-solid fa-circle-info instrucao-icon"></i>
+          <span id="instrucao-dinâmica">Clica numa ficha da bandeja para a adicionar à sequência, ou arrasta-a para a
+            posição correcta.</span>
+        </div>
+
+        <!-- Âncora -->
+        <div class="ancora-wrap">
+          <span class="ancora-label"><i class="fa-solid fa-lock" style="font-size:0.6rem;"></i>&nbsp; Ficha Âncora
+            (fixa)</span>
+          <div id="ancora-container"></div>
+          <span class="ancora-arrow">↓ ordena as restantes a partir daqui</span>
+        </div>
+
+        <!-- Sequência -->
+        <div class="sequencia-label">
+          <i class="fa-solid fa-arrow-right-arrow-left" style="font-size:0.6rem;"></i>&nbsp; Sequência (arrasta para
+          reordenar)
+        </div>
+        <div id="sequencia" role="list" aria-label="Sequência de fichas ordenadas pelo utilizador"></div>
+
+        <!-- Bandeja -->
+        <div class="bandeja-label">
+          <i class="fa-solid fa-layer-group" style="font-size:0.6rem;"></i>&nbsp; Fichas por colocar
+        </div>
+        <div id="bandeja" role="list" aria-label="Fichas ainda por ordenar"></div>
+
+        <!-- Confirmar -->
+        <button class="btn-confirmar" id="btn-confirmar" disabled>
+          <i class="fa-solid fa-check"></i> Confirmar Ordem
+        </button>
+
+        <p class="a11y-note" style="margin-top:12px;">
+          <i class="fa-solid fa-keyboard"></i>
+          Podes usar Tab para navegar e Enter/Espaço para mover fichas com o teclado
+        </p>
+      </div>
+    </div>
+
+  </main>
+
+  <footer></footer>
+
+  <script type="module" src="../JS/VIEWS/diagnostico3.js"></script>
+  <script type="module" src="../JS/navbar.js"></script>
+  <script>
+    /* Preview das fichas na intro (não precisa do módulo) */
+    const CORES_PREVIEW = [
+      { cor: '#7B5EA7', num: '1' }, { cor: '#5B6CB0', num: '2' }, { cor: '#4A7DB5', num: '3' },
+      { cor: '#3A90B8', num: '4' }, { cor: '#2E9FA0', num: '5' }, { cor: '#2E9E78', num: '6' },
+      { cor: '#3A9E58', num: '7' }, { cor: '#5A9E3A', num: '8' }, { cor: '#809830', num: '9' },
+      { cor: '#A89028', num: '10' }, { cor: '#C88030', num: '11' }, { cor: '#C86040', num: '12' },
+      { cor: '#C04848', num: '13' }, { cor: '#A83858', num: '14' }, { cor: '#903878', num: '15' }
+    ];
+    const prev = document.getElementById('fichas-preview');
+    CORES_PREVIEW.forEach(f => {
+      const lum = (function (hex) {
+        const r = parseInt(hex.slice(1, 3), 16) / 255, g = parseInt(hex.slice(3, 5), 16) / 255, b = parseInt(hex.slice(5, 7), 16) / 255;
+        const l = x => x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4);
+        return 0.2126 * l(r) + 0.7152 * l(g) + 0.0722 * l(b);
+      })(f.cor);
+      const d = document.createElement('div');
+      d.className = 'preview-ficha';
+      d.style.backgroundColor = f.cor;
+      const s = document.createElement('span');
+      s.textContent = f.num;
+      s.style.color = lum > 0.35 ? '#111' : '#fff';
+      d.appendChild(s);
+      prev.appendChild(d);
+    });
+  </script>
+</body>
+
+</html>

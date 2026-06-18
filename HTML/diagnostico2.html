@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ColorSight — Nível 2 · Correspondência de Cores</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="../CSS/index.css" />
+  <link rel="stylesheet" href="../CSS/style.css" />
+  <style>
+    .diag-page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 120px 24px 60px;
+    }
+
+    /* Progress */
+    .diag-progress-wrap {
+      width: 100%;
+      max-width: 680px;
+      margin-bottom: 40px;
+    }
+
+    .diag-progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .diag-progress-label {
+      font-family: 'Exo 2', sans-serif;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      letter-spacing: 0.5px;
+    }
+
+    .diag-progress-count {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.78rem;
+      color: var(--accent);
+    }
+
+    .diag-progress-bar {
+      height: 4px;
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .diag-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      border-radius: 99px;
+      transition: width 0.4s ease;
+    }
+
+    /* Card */
+    .diag-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 44px 40px 40px;
+      width: 100%;
+      max-width: 680px;
+      text-align: center;
+      box-shadow: 0 0 60px rgba(79, 107, 255, 0.08);
+    }
+
+    #diag-instrucao {
+      font-family: 'Exo 2', sans-serif;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+
+    /* Bloco de comparação */
+    .match-compare {
+      display: flex;
+      gap: 16px;
+      align-items: stretch;
+      margin-bottom: 32px;
+      height: 130px;
+    }
+
+    .match-ref-box {
+      flex: 1;
+      border-radius: 14px;
+      border: 2px solid rgba(79, 107, 255, 0.4);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 10px;
+      position: relative;
+    }
+
+    .match-ref-box::after {
+      content: 'REFERÊNCIA';
+      font-family: 'Exo 2', sans-serif;
+      font-size: 0.62rem;
+      color: rgba(255, 255, 255, 0.45);
+      letter-spacing: 1px;
+    }
+
+    .match-arrow {
+      display: flex;
+      align-items: center;
+      font-size: 1.6rem;
+      color: rgba(255, 255, 255, 0.2);
+      flex-shrink: 0;
+    }
+
+    .match-question-box {
+      flex: 1;
+      border-radius: 14px;
+      border: 1px dashed rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.03);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Exo 2', sans-serif;
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Grelha 2x2 de opções */
+    .opcoes-label {
+      font-family: 'Exo 2', sans-serif;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    #opcoes-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 8px;
+    }
+
+    .match-opt {
+      height: 90px;
+      border-radius: 14px;
+      border: 2.5px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .match-opt:hover:not(:disabled) {
+      transform: scale(1.05);
+      border-color: rgba(255, 255, 255, 0.45);
+      box-shadow: 0 6px 24px rgba(255, 255, 255, 0.1);
+    }
+
+    .match-opt:disabled {
+      cursor: default;
+    }
+
+    .match-opt.match-selecionado {
+      border-color: #f59e0b;
+      box-shadow: 0 0 20px rgba(245, 158, 11, 0.45);
+    }
+
+    .match-opt.match-correta {
+      border-color: #22c55e;
+      box-shadow: 0 0 20px rgba(34, 197, 94, 0.45);
+    }
+
+    /* Feedback */
+    .diag-feedback {
+      font-family: 'Exo 2', sans-serif;
+      font-size: 0.88rem;
+      min-height: 22px;
+      margin-bottom: 12px;
+      font-weight: 500;
+    }
+
+    .diag-feedback.correto {
+      color: #22c55e;
+    }
+
+    .diag-feedback.errado {
+      color: #f87171;
+    }
+
+    /* Botão */
+    .diag-btn-next {
+      width: 100%;
+      margin-top: 12px;
+      padding: 15px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff;
+      font-family: 'Exo 2', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+
+    .diag-btn-next:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .diag-btn-next:not(:disabled):hover {
+      opacity: 0.88;
+      transform: translateY(-1px);
+    }
+
+    /* Intro */
+    .diag-intro {
+      width: 100%;
+      max-width: 680px;
+      text-align: center;
+    }
+
+    .level-badge {
+      display: inline-block;
+      background: rgba(79, 107, 255, 0.15);
+      border: 1px solid rgba(79, 107, 255, 0.3);
+      border-radius: 20px;
+      padding: 4px 16px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.7rem;
+      color: var(--accent);
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+    }
+
+    .diag-intro-icon {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: rgba(79, 107, 255, 0.1);
+      border: 1.5px solid rgba(79, 107, 255, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: var(--accent);
+      margin: 0 auto 28px;
+    }
+
+    .diag-intro h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--text-main);
+      margin-bottom: 16px;
+    }
+
+    .diag-intro p {
+      font-family: 'Exo 2', sans-serif;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      max-width: 500px;
+      margin: 0 auto 12px;
+    }
+
+    .diag-intro-rules {
+      background: rgba(79, 107, 255, 0.06);
+      border: 1px solid rgba(79, 107, 255, 0.15);
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin: 24px 0 32px;
+      text-align: left;
+    }
+
+    .diag-intro-rules li {
+      font-family: 'Exo 2', sans-serif;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+      list-style: none;
+    }
+
+    .diag-intro-rules li::before {
+      content: '→ ';
+      color: var(--accent);
+    }
+
+    .diag-btn-start {
+      display: inline-block;
+      padding: 15px 48px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff;
+      font-family: 'Exo 2', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+
+    .diag-btn-start:hover {
+      opacity: 0.88;
+      transform: translateY(-1px);
+    }
+
+    /* Demo intro */
+    .intro-demo {
+      display: flex;
+      gap: 0;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      height: 60px;
+      max-width: 280px;
+      margin: 16px auto 0;
+    }
+
+    .intro-demo div {
+      flex: 1;
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <a href="PaginaPosLogin.html" class="nav-logo">ColorSight</a>
+    <div class="nav-links">
+      <a href="PaginaPosLogin.html">Home</a>
+      <a href="sobrenos.html">Sobre Nós</a>
+      <a href="ChatBot.html">Chat Bot</a>
+      <a href="perfil.html" class="nav-cta">Perfil</a>
+    </div>
+  </nav>
+
+  <main class="diag-page">
+
+    <!-- INTRO -->
+    <div class="diag-intro" id="diag-intro">
+      <div class="level-badge">NÍVEL 2 DE 3</div>
+      <div class="diag-intro-icon"><i class="fa-solid fa-circle-half-stroke"></i></div>
+      <h1>Correspondência de Cores</h1>
+      <p>Baseado no <strong>Anomaloscópio de Nagel</strong> — instrumento clínico de referência para diagnóstico de
+        daltonismo desde 1907.</p>
+      <p>Verás uma cor de referência à esquerda. Escolhe entre <strong>4 quadrados coloridos</strong> qual é o mais
+        parecido.</p>
+      <div class="intro-demo">
+        <div style="background:#C87830;"></div>
+        <div style="background:#C47228;"></div>
+      </div>
+      <div class="diag-intro-rules">
+        <ul>
+          <li>Olha para a cor de referência à esquerda</li>
+          <li>Escolhe o quadrado mais parecido entre as 4 opções</li>
+          <li>Responde de forma espontânea — a primeira impressão conta</li>
+          <li>Ecrã com brilho normal, sem filtros de cor ativos</li>
+        </ul>
+      </div>
+      <button class="diag-btn-start" id="btn-iniciar">Começar Nível 2 →</button>
+    </div>
+
+    <!-- TESTE -->
+    <div id="diag-teste" style="display:none; width:100%; max-width:680px;">
+      <div class="diag-progress-wrap">
+        <div class="diag-progress-meta">
+          <span class="diag-progress-label">Nível 2 · Correspondência de Cores</span>
+          <span class="diag-progress-count" id="prog-count">1 / 10</span>
+        </div>
+        <div class="diag-progress-bar">
+          <div class="diag-progress-fill" id="prog-fill" style="width:10%"></div>
+        </div>
+      </div>
+
+      <div class="diag-card">
+        <p id="diag-instrucao">Qual das 4 cores é mais parecida com a cor de referência?</p>
+
+        <div class="match-compare">
+          <div class="match-ref-box" id="cor-ref"></div>
+          <div class="match-arrow">→</div>
+          <div class="match-question-box">Escolhe abaixo</div>
+        </div>
+
+        <p class="opcoes-label">Seleciona a cor mais parecida com a referência:</p>
+        <div id="opcoes-grid"></div>
+
+        <p class="diag-feedback" id="diag-feedback"></p>
+        <button class="diag-btn-next" id="btn-next" disabled>Próxima →</button>
+      </div>
+    </div>
+
+  </main>
+
+  <footer></footer>
+
+  <script type="module" src="../JS/VIEWS/diagnostico2.js"></script>
+  <script type="module" src="../JS/navbar.js"></script>
+</body>
+
+</html>

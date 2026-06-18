@@ -1,97 +1,87 @@
 /* ═══════════════════════════════════════════
    MODELS/Utilizador.js
-   Modelo do utilizador — lê e escreve no db.json
-   via fetch (local server obrigatório)
 ═══════════════════════════════════════════ */
 
-const DB_URL = '../db.json';
+const STORAGE_KEY = 'cs_utilizadores';
 
 class Utilizador {
-  constructor({ id, nome, email, password, daltonismo, heroi, tipo, dataCriacao }) {
-    this.id          = id;
-    this.nome        = nome;
-    this.email       = email;
-    this.password    = password;
-    this.daltonismo  = daltonismo;
-    this.heroi       = heroi || null;
-    this.tipo        = tipo  || null;
+  constructor({ id, nome, email, password, daltonismo, heroi, tipo, dataCriacao,
+    nivel1Completo, nivel2Completo, nivel3Completo, isAdmin }) {
+    this.id = id;
+    this.nome = nome;
+    this.email = email;
+    this.password = password;
+    this.daltonismo = daltonismo;
+    this.heroi = heroi || null;
+    this.tipo = tipo || null;
     this.dataCriacao = dataCriacao || new Date().toISOString().split('T')[0];
+    this.nivel1Completo = nivel1Completo || false;
+    this.nivel2Completo = nivel2Completo || false;
+    this.nivel3Completo = nivel3Completo || false;
+    this.isAdmin = isAdmin || false;
   }
 
-  /* ── Carrega todos os utilizadores do db.json ── */
-  static async getAll() {
+  static getAll() {
     try {
-      const res  = await fetch(DB_URL, { cache: 'no-store' });
-      const data = await res.json();
-      return data.utilizadores.map(u => new Utilizador(u));
-    } catch (err) {
-      console.error('[Utilizador] Erro ao carregar db.json:', err);
-      return [];
-    }
+      const raw = localStorage.getItem(STORAGE_KEY);
+      let list = raw ? JSON.parse(raw).map(u => new Utilizador(u)) : [];
+
+      // Auto-seed admin se a lista for vazia ou não contiver admins
+      if (list.length === 0 || !list.some(u => u.isAdmin)) {
+        const adminUser = new Utilizador({
+          id: 0,
+          nome: 'Administrador',
+          email: 'admin@colorsight.pt',
+          password: 'admin',
+          daltonismo: false,
+          heroi: null,
+          tipo: 'Administrador',
+          nivel1Completo: true,
+          nivel2Completo: true,
+          nivel3Completo: true,
+          isAdmin: true
+        });
+        list.push(adminUser);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      }
+      return list;
+    } catch { return []; }
   }
 
-  /* ── Encontra um utilizador por email ── */
-  static async findByEmail(email) {
-    const todos = await Utilizador.getAll();
-    return todos.find(u => u.email.toLowerCase() === email.toLowerCase()) || null;
+  static findByEmail(email) {
+    return Utilizador.getAll().find(
+      u => u.email.toLowerCase() === email.toLowerCase()
+    ) || null;
   }
 
-  /* ── Valida credenciais — devolve o utilizador ou null ── */
-  static async login(email, password) {
-    const user = await Utilizador.findByEmail(email);
-    if (!user) return null;
-    if (user.password !== password) return null;
-    return user;
-  }
-
-  /* ── Regista novo utilizador (guarda em sessionStorage como fila) ──
-     Nota: fetch não permite POST a ficheiro estático.
-     Usamos localStorage para simular persistência no browser.        */
-  static async registar({ nome, email, password, daltonismo }) {
-    /* verifica duplicado */
-    const existente = await Utilizador.findByEmail(email);
-    if (existente) throw new Error('Este email já está registado.');
-
-    /* gera novo id */
-    const todos = await Utilizador.getAll();
+  static registar({ nome, email, password, daltonismo, heroi, tipo,
+    nivel1Completo, nivel2Completo, nivel3Completo }) {
+    if (Utilizador.findByEmail(email)) throw new Error('Este email já está registado.');
+    const todos = Utilizador.getAll();
     const novoId = todos.length > 0 ? Math.max(...todos.map(u => u.id)) + 1 : 1;
-
-    const novoUser = new Utilizador({ id: novoId, nome, email, password, daltonismo });
-
-    /* persiste no localStorage (simula escrita ao db.json) */
-    const local = JSON.parse(localStorage.getItem('cs_utilizadores') || '[]');
-    local.push(novoUser);
-    localStorage.setItem('cs_utilizadores', JSON.stringify(local));
-
+    const novoUser = new Utilizador({
+      id: novoId, nome, email, password, daltonismo, heroi, tipo,
+      nivel1Completo, nivel2Completo, nivel3Completo,
+      isAdmin: false
+    });
+    todos.push(novoUser);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(todos));
     return novoUser;
   }
 
-  /* ── Carrega também utilizadores do localStorage ── */
-  static async getAllComLocal() {
-    const doFicheiro = await Utilizador.getAll();
-    const doLocal    = JSON.parse(localStorage.getItem('cs_utilizadores') || '[]')
-                         .map(u => new Utilizador(u));
-    /* evita duplicados por email */
-    const emails = new Set(doFicheiro.map(u => u.email));
-    const extras = doLocal.filter(u => !emails.has(u.email));
-    return [...doFicheiro, ...extras];
+  static eliminarUtilizador(email) {
+    let todos = Utilizador.getAll();
+    todos = todos.filter(u => u.email.toLowerCase() !== email.toLowerCase());
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(todos));
   }
 
-  /* ── findByEmail com fallback ao localStorage ── */
-  static async findByEmailComLocal(email) {
-    const todos = await Utilizador.getAllComLocal();
-    return todos.find(u => u.email.toLowerCase() === email.toLowerCase()) || null;
-  }
-
-  /* ── Login com fallback ao localStorage ── */
-  static async loginComLocal(email, password) {
-    const user = await Utilizador.findByEmailComLocal(email);
+  static login(email, password) {
+    const user = Utilizador.findByEmail(email);
     if (!user) return null;
     if (user.password !== password) return null;
     return user;
   }
 
-  /* ── Sessão: guarda utilizador autenticado ── */
   static guardarSessao(user) {
     sessionStorage.setItem('cs_user', JSON.stringify(user));
   }
@@ -107,6 +97,27 @@ class Utilizador {
 
   static estaAutenticado() {
     return !!sessionStorage.getItem('cs_user');
+  }
+
+  static atualizarPerfil(email, campos) {
+    /* ── atualiza localStorage ── */
+    const todos = Utilizador.getAll();
+    const idx = todos.findIndex(u => u.email.toLowerCase() === email.toLowerCase());
+    if (idx === -1) return;
+    Object.assign(todos[idx], campos);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(todos));
+
+    /* ── atualiza sessão sem perder campos extra ──
+       Lemos o raw JSON (para não perder propriedades não listadas no construtor),
+       fazemos merge e guardamos de volta. */
+    const rawSessao = sessionStorage.getItem('cs_user');
+    if (rawSessao) {
+      const dadosSessao = JSON.parse(rawSessao);
+      if (dadosSessao.email && dadosSessao.email.toLowerCase() === email.toLowerCase()) {
+        Object.assign(dadosSessao, campos);
+        sessionStorage.setItem('cs_user', JSON.stringify(dadosSessao));
+      }
+    }
   }
 }
 

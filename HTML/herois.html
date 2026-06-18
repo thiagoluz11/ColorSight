@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ColorSight — Galeria de Heróis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="../CSS/index.css"/>
+  <style>
+    /* Custom style overrides for the heroes gallery */
+    body {
+      position: relative;
+    }
+    
+    /* Ambient Glow Effects */
+    .glow-bg {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.15;
+      animation: pulseGlow 8s infinite alternate;
+    }
+    .glow-1 {
+      width: 450px;
+      height: 450px;
+      background: var(--accent);
+      top: -50px;
+      left: 5%;
+    }
+    .glow-2 {
+      width: 350px;
+      height: 350px;
+      background: var(--accent2);
+      top: 400px;
+      right: 5%;
+      animation-delay: -3s;
+    }
+    
+    @keyframes pulseGlow {
+      0% { transform: scale(1); opacity: 0.12; }
+      100% { transform: scale(1.15); opacity: 0.18; }
+    }
+
+    .heroes-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 80px 24px 100px;
+      position: relative;
+      z-index: 10;
+    }
+    .heroes-header {
+      text-align: center;
+      margin-bottom: 50px;
+      position: relative;
+    }
+    .heroes-header h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 3.2rem;
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 18px;
+      background: linear-gradient(135deg, #fff 0%, var(--accent) 50%, var(--accent3) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 40px rgba(79, 107, 255, 0.15);
+    }
+    .heroes-header p {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 720px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+    
+    /* Vertical list layout */
+    .heroes-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    
+    /* Horizontal card styles with Glassmorphism & Hover Theme Accent Colors */
+    .hero-card {
+      background: rgba(15, 22, 41, 0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      overflow: hidden;
+      position: relative;
+      transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+      display: flex;
+      flex-direction: row;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      min-height: 280px;
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    .hero-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--hero-accent);
+      box-shadow: 0 20px 40px var(--hero-accent-glow), 0 0 20px rgba(255, 255, 255, 0.02);
+    }
+    
+    .hero-card-banner {
+      width: 500px;
+      min-width: 500px;
+      aspect-ratio: 16 / 9;
+      height: auto;
+      overflow: hidden;
+      position: relative;
+    }
+    .hero-card-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .hero-card:hover .hero-card-banner img {
+      transform: scale(1.08);
+    }
+    .hero-card-banner::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: 0;
+      width: 100px;
+      background: linear-gradient(to right, transparent, rgba(15, 22, 41, 1));
+    }
+    
+    .hero-card-body {
+      padding: 36px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    
+    .hero-card-title-row {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .hero-card-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #fff;
+      margin: 0;
+      letter-spacing: 0.5px;
+    }
+    .hero-card-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 5px 12px;
+      border-radius: 30px;
+      transition: all 0.3s;
+    }
+    .hero-card:hover .hero-card-badge {
+      box-shadow: 0 0 12px var(--hero-accent-glow);
+    }
+    
+    .badge-chromis {
+      color: #60a5fa;
+      background: rgba(96, 165, 250, 0.08);
+      border: 1px solid rgba(96, 165, 250, 0.25);
+    }
+    .badge-pyron {
+      color: #ff8e72;
+      background: rgba(255, 142, 114, 0.08);
+      border: 1px solid rgba(255, 142, 114, 0.25);
+    }
+    .badge-sylvaris {
+      color: #fbbf24;
+      background: rgba(251, 191, 36, 0.08);
+      border: 1px solid rgba(251, 191, 36, 0.25);
+    }
+    .badge-aqualis {
+      color: #34d399;
+      background: rgba(52, 211, 153, 0.08);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+    }
+    .badge-noctis {
+      color: #a78bfa;
+      background: rgba(167, 139, 250, 0.08);
+      border: 1px solid rgba(167, 139, 250, 0.25);
+    }
+    
+    .hero-card-text {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+    
+    .hero-card-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      align-self: flex-start;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-family: 'Exo 2', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text-main);
+    }
+    .hero-card-btn i {
+      transition: transform 0.3s;
+    }
+    .hero-card:hover .hero-card-btn {
+      background: var(--hero-accent);
+      border-color: var(--hero-accent);
+      color: #fff;
+      box-shadow: 0 4px 15px var(--hero-accent-glow);
+    }
+    .hero-card:hover .hero-card-btn i {
+      transform: translateX(4px);
+    }
+
+    /* Concept Art Gallery styles */
+    @media (max-width: 768px) {
+      .hero-card {
+        flex-direction: column;
+        min-height: auto;
+      }
+      .hero-card-banner {
+        width: 100%;
+        min-width: 100%;
+        aspect-ratio: 16 / 9;
+        height: auto;
+      }
+      .hero-card-banner::after {
+        width: 100%;
+        height: 80px;
+        background: linear-gradient(to top, transparent, rgba(15, 22, 41, 1));
+        bottom: 0;
+        top: auto;
+        right: 0;
+        left: 0;
+      }
+      .hero-card-body {
+        padding: 24px;
+      }
+      .hero-card-btn {
+        align-self: stretch;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient Glow Effects -->
+  <div class="glow-bg glow-1"></div>
+  <div class="glow-bg glow-2"></div>
+
+  <!-- NAVBAR -->
+  <nav>
+    <a href="index.html" class="nav-logo">
+      ColorSight
+    </a>
+    <div class="nav-links">
+      <a href="PaginaPosLogin.html">Home</a>
+      <a href="sobrenos.html">Sobre Nós</a>
+      <a href="ChatBot.html">Chat Bot</a>
+      <a href="perfil.html" class="nav-cta">Perfil</a>
+    </div>
+  </nav>
+
+  <main class="heroes-container">
+    <header class="heroes-header">
+      <span class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        Universo ColorSight
+      </span>
+      <h1>Os Nossos Heróis Cromáticos</h1>
+      <p>Cada pessoa possui uma perspetiva única do espectro visual. Conhece os cinco arquétipos de visão, as suas super-capacidades e como percebem o mundo.</p>
+    </header>
+
+    <div class="heroes-grid">
+      <!-- CHROMIS CARD -->
+      <article class="hero-card" data-category="normal" style="--hero-accent: #60a5fa; --hero-accent-glow: rgba(96, 165, 250, 0.25);">
+        <div class="hero-card-banner">
+          <img src="../IMG/showChromis.png" alt="Arte Chromis"/>
+        </div>
+        <div class="hero-card-body">
+          <div class="hero-card-title-row">
+            <h2 class="hero-card-title">Chromis</h2>
+            <span class="hero-card-badge badge-chromis">Visão Cromática Normal</span>
+          </div>
+          <p class="hero-card-text">
+            O guardião da totalidade do espectro. Consegue processar com equilíbrio, precisão e clareza todas as nuances das cores primárias e secundárias do mundo visível.
+          </p>
+          <a href="Chromis.html" class="hero-card-btn">
+            Ver Perfil do Herói <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+      </article>
+
+      <!-- PYRON CARD -->
+      <article class="hero-card" data-category="daltonismo" style="--hero-accent: #ff8e72; --hero-accent-glow: rgba(255, 142, 114, 0.25);">
+        <div class="hero-card-banner">
+          <img src="../IMG/showPyron.png" alt="Arte Pyron"/>
+        </div>
+        <div class="hero-card-body">
+          <div class="hero-card-title-row">
+            <h2 class="hero-card-title">Pyron</h2>
+            <span class="hero-card-badge badge-pyron">Protanomalia</span>
+          </div>
+          <p class="hero-card-text">
+            O herói do calor e da luminosidade. O seu cérebro adapta-se à ausência dos recetores do espectro vermelho, focando nas nuances de brilho e na deteção avançada de texturas e silhuetas.
+          </p>
+          <a href="Pyron.html" class="hero-card-btn">
+            Ver Perfil do Herói <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+      </article>
+
+      <!-- SYLVARIS CARD -->
+      <article class="hero-card" data-category="daltonismo" style="--hero-accent: #fbbf24; --hero-accent-glow: rgba(251, 191, 36, 0.25);">
+        <div class="hero-card-banner">
+          <img src="../IMG/showSylvaris.png" alt="Arte Sylvaris"/>
+        </div>
+        <div class="hero-card-body">
+          <div class="hero-card-title-row">
+            <h2 class="hero-card-title">Sylvaris</h2>
+            <span class="hero-card-badge badge-sylvaris">Deuteranomalia</span>
+          </div>
+          <p class="hero-card-text">
+            O guardião das silhuetas. Com uma perceção diferenciada mas vibrante de verdes e vermelhos, foca-se nas variações de brilho para navegar com grande facilidade por cenários complexos.
+          </p>
+          <a href="Sylvaris.html" class="hero-card-btn">
+            Ver Perfil do Herói <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+      </article>
+
+      <!-- AQUALIS CARD -->
+      <article class="hero-card" data-category="daltonismo" style="--hero-accent: #34d399; --hero-accent-glow: rgba(52, 211, 153, 0.25);">
+        <div class="hero-card-banner">
+          <img src="../IMG/showAqualis.png" alt="Arte Aqualis"/>
+        </div>
+        <div class="hero-card-body">
+          <div class="hero-card-title-row">
+            <h2 class="hero-card-title">Aqualis</h2>
+            <span class="hero-card-badge badge-aqualis">Tritanopia</span>
+          </div>
+          <p class="hero-card-text">
+            O mestre dos oceanos profundos. Apresenta uma leitura de cores alternativa nas regiões do azul e amarelo, apoiando-se em contrastes frios e quentes para decifrar informações visuais.
+          </p>
+          <a href="Aqualis.html" class="hero-card-btn">
+            Ver Perfil do Herói <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+      </article>
+
+      <!-- NOCTIS CARD -->
+      <article class="hero-card" data-category="acromatopsia" style="--hero-accent: #a78bfa; --hero-accent-glow: rgba(167, 139, 250, 0.25);">
+        <div class="hero-card-banner">
+          <img src="../IMG/showNoctios.png" alt="Arte Noctis"/>
+        </div>
+        <div class="hero-card-body">
+          <div class="hero-card-title-row">
+            <h2 class="hero-card-title">Noctis</h2>
+            <span class="hero-card-badge badge-noctis">Acromatopsia</span>
+          </div>
+          <p class="hero-card-text">
+            O herói da noite e do contraste puro. Vê o mundo através de formas, sombras, profundidade e brilhos intensos em vez das cores cromáticas convencionais.
+          </p>
+          <a href="Noctis.html" class="hero-card-btn">
+            Ver Perfil do Herói <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+  </footer>
+
+  <script type="module" src="../JS/navbar.js"></script>
+</body>
+</html>

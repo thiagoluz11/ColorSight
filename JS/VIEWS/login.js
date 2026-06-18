@@ -1,94 +1,68 @@
 /* ═══════════════════════════════════════════
    JS/VIEWS/login.js
-   Lógica da página de login
 ═══════════════════════════════════════════ */
-
 import Utilizador from '../MODELS/Utilizador.js';
 
-/* ── Elementos ── */
-const formEmail    = document.getElementById('email');
-const formPassword = document.getElementById('password');
-const btnEntrar    = document.getElementById('btn-entrar');
-const msgErro      = document.getElementById('msg-erro');
-const msgSucesso   = document.getElementById('msg-sucesso');
-
-/* ── Se já está autenticado, redireciona ── */
 if (Utilizador.estaAutenticado()) {
   window.location.href = '../HTML/PaginaPosLogin.html';
 }
 
-/* ── Mostra mensagem de erro ── */
-function mostrarErro(texto) {
-  msgErro.textContent = texto;
-  msgErro.style.display = 'flex';
-  msgSucesso.style.display = 'none';
-  formEmail.parentElement.classList.toggle('input-error', texto.includes('email'));
-  formPassword.parentElement.classList.toggle('input-error', texto.includes('senha') || texto.includes('palavra'));
+/* ── Modais ── */
+function mostrarModalErro(mensagem) {
+  const overlay = document.createElement('div');
+  overlay.className = 'cs-modal-overlay';
+  overlay.innerHTML = `
+    <div class="cs-modal-card">
+      <div class="cs-modal-icon erro"><i class="fa-solid fa-triangle-exclamation"></i></div>
+      <h3 class="cs-modal-title">Acesso Falhou</h3>
+      <p class="cs-modal-text">${mensagem}</p>
+      <button class="cs-modal-btn">Tentar Novamente</button>
+    </div>`;
+  document.body.appendChild(overlay);
+  setTimeout(() => overlay.classList.add('active'), 10);
+  const fechar = () => { overlay.classList.remove('active'); setTimeout(() => overlay.remove(), 300); };
+  overlay.querySelector('.cs-modal-btn').addEventListener('click', fechar);
+  overlay.addEventListener('click', e => { if (e.target === overlay) fechar(); });
 }
 
-/* ── Mostra mensagem de sucesso ── */
-function mostrarSucesso(texto) {
-  msgSucesso.textContent = texto;
-  msgSucesso.style.display = 'flex';
-  msgErro.style.display = 'none';
-}
-
-/* ── Limpa erros ao digitar ── */
-[formEmail, formPassword].forEach(input => {
-  input.addEventListener('input', () => {
-    msgErro.style.display = 'none';
-    input.parentElement.classList.remove('input-error');
+function mostrarModalSucesso(mensagem, onConfirm) {
+  const overlay = document.createElement('div');
+  overlay.className = 'cs-modal-overlay';
+  overlay.innerHTML = `
+    <div class="cs-modal-card">
+      <div class="cs-modal-icon sucesso"><i class="fa-solid fa-circle-check"></i></div>
+      <h3 class="cs-modal-title">Sessão Iniciada!</h3>
+      <p class="cs-modal-text">${mensagem}</p>
+      <button class="cs-modal-btn">Entrar →</button>
+    </div>`;
+  document.body.appendChild(overlay);
+  setTimeout(() => overlay.classList.add('active'), 10);
+  overlay.querySelector('.cs-modal-btn').addEventListener('click', () => {
+    overlay.classList.remove('active');
+    setTimeout(() => { overlay.remove(); if (onConfirm) onConfirm(); }, 300);
   });
-});
+}
 
-/* ── Submissão ── */
-btnEntrar.addEventListener('click', async () => {
+/* ── Form ── */
+const formEmail    = document.getElementById('email');
+const formPassword = document.getElementById('password');
+const btnEntrar    = document.getElementById('btn-entrar');
+
+function tentarLogin() {
   const email    = formEmail.value.trim();
   const password = formPassword.value;
 
-  /* validação básica */
-  if (!email || !password) {
-    mostrarErro('Preenche todos os campos.');
-    return;
-  }
+  if (!email || !password) { mostrarModalErro('Preenche todos os campos.'); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { mostrarModalErro('Introduz um email válido.'); return; }
 
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!emailRegex.test(email)) {
-    mostrarErro('Introduz um email válido.');
-    return;
-  }
+  const user = Utilizador.login(email, password);
+  if (!user) { mostrarModalErro('Email ou palavra-passe incorretos.'); return; }
 
-  /* estado loading */
-  btnEntrar.textContent = 'A verificar…';
-  btnEntrar.disabled = true;
+  Utilizador.guardarSessao(user);
+  mostrarModalSucesso(`Bem-vindo de volta, ${user.nome}!`, () => {
+    window.location.href = '../HTML/PaginaPosLogin.html';
+  });
+}
 
-  try {
-    const user = await Utilizador.loginComLocal(email, password);
-
-    if (!user) {
-      mostrarErro('Email ou palavra-passe incorretos.');
-      btnEntrar.textContent = 'Entrar →';
-      btnEntrar.disabled = false;
-      return;
-    }
-
-    /* guarda sessão e redireciona */
-    Utilizador.guardarSessao(user);
-    mostrarSucesso(`Bem-vindo, ${user.nome}! A redirecionar…`);
-
-    setTimeout(() => {
-      window.location.href = '../HTML/PaginaPosLogin.html';
-    }, 1200);
-
-  } catch (err) {
-    mostrarErro('Erro ao ligar ao servidor. Tenta novamente.');
-    console.error(err);
-    btnEntrar.textContent = 'Entrar →';
-    btnEntrar.disabled = false;
-  }
-});
-
-/* ── Enter no campo password faz login ── */
-formPassword.addEventListener('keydown', e => {
-  if (e.key === 'Enter') btnEntrar.click();
-});
+btnEntrar.addEventListener('click', tentarLogin);
+formPassword.addEventListener('keydown', e => { if (e.key === 'Enter') tentarLogin(); });

@@ -247,7 +247,7 @@
             <i class="fa-solid fa-eye"></i>
           </div>
           <div class="dungeon-level" style="color:#00d4ff;">Nível 1 · Disponível</div>
-          <div class="dungeon-title">Identificar as Cores</div>
+          <div class="dungeon-title">Placas de Ishihara</div>
           <div class="dungeon-desc">O primeiro desafio. Identifica tons e gradientes de cor em tempo real. Começa aqui a tua jornada cromática.</div>
           <a href="login.html" class="btn-dungeon" style="--card-btn:rgba(0,212,255,0.1);--card-btn-border:rgba(0,212,255,0.3);--card-btn-color:#00d4ff;--card-btn-hover:rgba(0,212,255,0.2);">
             <i class="fa-solid fa-play"></i> Começar
@@ -261,7 +261,7 @@
             <i class="fa-solid fa-circle-half-stroke"></i>
           </div>
           <div class="dungeon-level" style="color:#f5a623;">Nível 2 · Bloqueado</div>
-          <div class="dungeon-title">Distinguir Padrões</div>
+          <div class="dungeon-title">Painel de Cores D-15</div>
           <div class="dungeon-desc">Completa o Nível 1 para desbloquear. Analisa padrões complexos e descobre como a tua visão os interpreta.</div>
           <a href="login.html" class="btn-dungeon" style="--card-btn:rgba(245,166,35,0.08);--card-btn-border:rgba(245,166,35,0.2);--card-btn-color:#f5a623;">
             <i class="fa-solid fa-lock"></i> Bloqueado
@@ -275,9 +275,23 @@
             <i class="fa-solid fa-palette"></i>
           </div>
           <div class="dungeon-level" style="color:#e85d5d;">Nível 3 · Bloqueado</div>
-          <div class="dungeon-title">Mistura de Cores</div>
-          <div class="dungeon-desc">O desafio final do diagnóstico. Testa a tua perceção espectral e obtém o resultado definitivo do teu tipo.</div>
+          <div class="dungeon-title">Correspondência de Cores</div>
+          <div class="dungeon-desc">Explora combinações cromáticas e percebe como o teu cérebro interpreta o espectro.</div>
           <a href="login.html" class="btn-dungeon" style="--card-btn:rgba(232,93,93,0.08);--card-btn-border:rgba(232,93,93,0.2);--card-btn-color:#e85d5d;">
+            <i class="fa-solid fa-lock"></i> Bloqueado
+          </a>
+        </div>
+
+        <div class="dungeon-card locked reveal reveal-delay-3" style="--card-glow:rgba(124,58,237,0.15);">
+          <div class="dungeon-card-glow"></div>
+          <div class="dungeon-lock"><i class="fa-solid fa-lock"></i></div>
+          <div class="dungeon-icon" style="--card-icon-bg:rgba(124,58,237,0.1);--card-icon-border:rgba(124,58,237,0.25);color:#7c3aed;">
+            <i class="fa-solid fa-crown"></i>
+          </div>
+          <div class="dungeon-level" style="color:#7c3aed;">Resultado Final</div>
+          <div class="dungeon-title">Revelação do Herói</div>
+          <div class="dungeon-desc">Completa todos os testes para desbloquear o herói que representa a tua visão única.</div>
+          <a href="login.html" class="btn-dungeon" style="--card-btn:rgba(124,58,237,0.08);--card-btn-border:rgba(124,58,237,0.2);--card-btn-color:#7c3aed;">
             <i class="fa-solid fa-lock"></i> Bloqueado
           </a>
         </div>
@@ -420,16 +434,16 @@
     /* ── Ishihara SVG plates ── */
     const grid = document.getElementById('ishiharaGrid');
     const plates = [
-      { bg:'#2a9d8f', odd:'#e9c46a', rows:4, oddIdx:7 },
-      { bg:'#e76f51', odd:'#264653', rows:4, oddIdx:3 },
-      { bg:'#457b9d', odd:'#a8dadc', rows:4, oddIdx:11 },
-      { bg:'#6a4c93', odd:'#c77dff', rows:4, oddIdx:5 },
-      { bg:'#2d6a4f', odd:'#b7e4c7', rows:4, oddIdx:9 },
-      { bg:'#d62828', odd:'#f4a261', rows:4, oddIdx:2 },
-      { bg:'#3d405b', odd:'#81b29a', rows:4, oddIdx:14 },
-      { bg:'#264653', odd:'#e9c46a', rows:4, oddIdx:6 },
-      { bg:'#1d3557', odd:'#a8dadc', rows:4, oddIdx:0 },
-      { bg:'#6d6875', odd:'#ffb3c6', rows:4, oddIdx:13 },
+      { bg:'#557a46', odd:'#b2533e', rows:4, oddIdx:7 },
+      { bg:'#b2533e', odd:'#557a46', rows:4, oddIdx:3 },
+      { bg:'#7a9d54', odd:'#d86038', rows:4, oddIdx:11 },
+      { bg:'#c07a4b', odd:'#608552', rows:4, oddIdx:5 },
+      { bg:'#8c9e5c', odd:'#a24b3c', rows:4, oddIdx:9 },
+      { bg:'#8b5a2b', odd:'#4a703b', rows:4, oddIdx:2 },
+      { bg:'#4d7c4e', odd:'#9f733e', rows:4, oddIdx:14 },
+      { bg:'#c7523a', odd:'#6c7b3f', rows:4, oddIdx:6 },
+      { bg:'#6c8b74', odd:'#b85f4b', rows:4, oddIdx:0 },
+      { bg:'#b85f4b', odd:'#6c8b74', rows:4, oddIdx:13 },
     ];
 
     plates.forEach((p, i) => {
@@ -491,5 +505,6 @@
     }, { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
   </script>
+  <script type="module" src="../JS/navbar.js"></script>
 </body>
 </html>

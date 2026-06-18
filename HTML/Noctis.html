@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ColorSight — Revelação do Herói</title>
+<link rel="stylesheet" href="../CSS/index.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Nunito:wght@300;400;600;700&family=Orbitron:wght@600;800&display=swap" rel="stylesheet"/>
+<style>
+  .hero-img {
+    display: block !important;
+    width: 100% !important;
+    max-width: 1100px !important;
+    height: auto !important;
+    margin: 0 auto 40px !important;
+    border-radius: 0 0 24px 24px !important;
+    align-self: center !important;
+  }
+  .aqualis-grid-layout {
+    display: grid;
+    grid-template-columns: 1fr 260px;
+    gap: 32px;
+    align-items: start;
+    width: 100%;
+  }
+  .aqualis-content-col {
+    min-width: 0;
+  }
+  /* Dark Charcoal/Night theme overrides for Noctis */
+  .profile-sidebar {
+    background: #111625 !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5) !important;
+  }
+  .profile-sidebar-header strong {
+    color: #fff !important;
+  }
+  .profile-sidebar-header span {
+    color: rgba(255, 255, 255, 0.7) !important;
+  }
+  .profile-name-block::before {
+    color: rgba(255, 255, 255, 0.6) !important;
+    content: 'o teu heroi interno é :' !important;
+  }
+  .profile-sidebar-menu::before {
+    color: rgba(255, 255, 255, 0.5) !important;
+  }
+  .profile-sidebar-menu a {
+    color: #a0a8c7 !important;
+  }
+  .profile-sidebar-menu a:hover,
+  .profile-sidebar-menu a.active {
+    color: #fff !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+  }
+
+  /* Chatbot design alignment overrides for info page */
+  .spectrus-wrapper {
+    max-width: 100% !important;
+    display: grid !important;
+    grid-template-columns: 300px 1fr !important;
+    gap: 24px !important;
+    align-items: start !important;
+    margin-top: 16px !important;
+  }
+  .spectrus-left-col {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .spectrus-card {
+    background: #0d1227 !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 16px !important;
+    padding: 20px !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4) !important;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .spectrus-header {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 4px !important;
+    background: transparent !important;
+    padding: 0 0 12px 0 !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+  }
+  .spectrus-header h2 {
+    font-size: 1.6rem !important;
+    margin: 0 !important;
+    color: #fff !important;
+    font-family: 'Orbitron', sans-serif !important;
+  }
+  .spectrus-header span {
+    color: #60a5fa !important;
+    font-size: 0.85rem !important;
+    font-family: 'Exo 2', sans-serif !important;
+  }
+  .spectrus-card img {
+    max-height: 140px !important;
+    object-fit: contain !important;
+    margin: 8px auto !important;
+    width: auto !important;
+    display: block !important;
+  }
+  .spectrus-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 10px !important;
+  }
+  .spectrus-stat {
+    display: flex;
+    align-items: center;
+    gap: 10px !important;
+    padding: 8px 12px !important;
+    background: rgba(255, 255, 255, 0.02) !important;
+    border: 1px solid rgba(255, 255, 255, 0.06) !important;
+    border-radius: 12px !important;
+  }
+  .spectrus-stat i {
+    width: 32px !important;
+    height: 32px !important;
+    font-size: 0.85rem !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: rgba(96, 165, 250, 0.1) !important;
+    color: #60a5fa !important;
+    border-radius: 8px !important;
+  }
+  .spectrus-stat small {
+    display: block;
+    color: rgba(255, 255, 255, 0.5) !important;
+    font-size: 0.75rem !important;
+  }
+  .spectrus-stat strong {
+    color: #fff !important;
+    font-size: 0.85rem !important;
+  }
+
+  .spectrus-right-col {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+  }
+  .chat-container {
+    background: #0d1227 !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 16px !important;
+    overflow: hidden !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4) !important;
+    display: flex;
+    flex-direction: column;
+  }
+  .chat-top {
+    padding: 16px 20px !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+    background: rgba(0, 0, 0, 0.15) !important;
+  }
+  .chat-top h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #fff;
+    margin: 0 !important;
+  }
+  .chat-top span {
+    font-family: 'Exo 2', sans-serif;
+    font-size: 0.8rem;
+    color: #60a5fa !important;
+    display: block;
+    margin-top: 2px;
+  }
+  .chat-body {
+    padding: 20px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 16px !important;
+    height: 380px !important;
+    overflow-y: auto !important;
+    background: transparent !important;
+  }
+  .message {
+    display: flex !important;
+    gap: 12px !important;
+    max-width: 85% !important;
+    align-items: flex-start;
+  }
+  .message.bot {
+    align-self: flex-start !important;
+  }
+  .message.user {
+    align-self: flex-end !important;
+    justify-content: flex-end !important;
+    max-width: 75% !important;
+  }
+  .message img {
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 50% !important;
+    border: 1px solid rgba(96, 165, 250, 0.2) !important;
+    object-fit: cover !important;
+  }
+  .message-content {
+    padding: 12px 16px !important;
+    border-radius: 12px !important;
+    font-size: 0.88rem !important;
+    line-height: 1.5 !important;
+    color: #fff !important;
+  }
+  .message.bot .message-content {
+    background: rgba(255, 255, 255, 0.03) !important;
+    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+    border-top-left-radius: 2px !important;
+  }
+  .message.user .message-content {
+    background: rgba(15, 22, 41, 0.8) !important;
+    border: 1px solid rgba(96, 165, 250, 0.25) !important;
+    border-top-right-radius: 2px !important;
+  }
+  .chat-input {
+    background: #0d1227 !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 16px !important;
+    padding: 10px 14px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+  }
+  .chat-input input {
+    flex: 1 !important;
+    background: transparent !important;
+    border: none !important;
+    outline: none !important;
+    color: #fff !important;
+    font-size: 0.88rem !important;
+  }
+  .chat-input button {
+    width: 36px !important;
+    height: 36px !important;
+    border: 1px solid rgba(96, 165, 250, 0.2) !important;
+    border-radius: 10px !important;
+    background: #080d1a !important;
+    color: #fff !important;
+    cursor: pointer !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 0.85rem !important;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <a href="index.html" class="nav-logo">
+      ColorSight
+    </a>
+    <div class="nav-links">
+      <a href="PaginaPosLogin.html">Home</a>
+      <a href="sobrenos.html">Sobre Nós</a>
+      <a href="ChatBot.html">Chat Bot</a>
+      <a href="perfil.html" class="nav-cta">Perfil</a>
+    </div>
+  </nav>
+
+<!-- BANNER -->
+<img class="hero-img" src="../IMG/Noctis.png" alt="Revelação do Herói Noctis"/>
+
+<main>
+  <div class="aqualis-grid-layout">
+    <div class="aqualis-content-col">
+
+      <!-- ── SECTION 1 ── -->
+      <div id="perfil-visual" class="section-header mb-8">
+        <span class="section-num">01</span>
+        <h2>O teu Perfil Visual</h2>
+      </div>
+      <div class="divider"></div>
+
+      <div class="card mb-20">
+        <h3>O que é a tua condição?</h3>
+        <p>A acromatopsia é uma condição visual rara onde a perceção de cores é extremamente reduzida ou quase inexistente.</p>
+        <p>O teu cérebro interpreta o mundo principalmente através de:</p>
+        <div class="condition-grid">
+          <div class="condition-tag"><span class="dot"></span> Luz</div>
+          <div class="condition-tag"><span class="dot"></span> Contraste</div>
+          <div class="condition-tag"><span class="dot"></span> Profundidade</div>
+          <div class="condition-tag"><span class="dot"></span> Sombras</div>
+          <div class="condition-tag"><span class="dot"></span> Movimento</div>
+        </div>
+        <p style="margin-top:12px;">em vez das cores tradicionais.</p>
+      </div>
+
+      <div class="card mb-20">
+        <h3>Como vês o mundo</h3>
+        <p>Para ti:</p>
+        <ul class="tip-list">
+          <li>Muitas cores parecem tons de cinzento</li>
+          <li>Brilhos fortes podem causar desconforto</li>
+          <li>Contrastes tornam-se mais importantes do que a cor</li>
+          <li>Ambientes muito luminosos podem ser cansativos</li>
+        </ul>
+        <p style="margin-top:12px;">Mesmo assim, desenvolveste uma forma única de perceber detalhes e formas que muitas pessoas ignoram.</p>
+      </div>
+
+      <div class="card mb-20">
+        <h3>Percentagem da população afetada</h3>
+        <p>Fazes parte de menos de 0.003% da população mundial com acromatopsia.</p>
+        <p>É uma das condições visuais mais raras existentes.</p>
+      </div>
+
+
+      <!-- ── SECTION 2 ── -->
+      <div id="guia-vida" class="section-header mb-8">
+        <span class="section-num">02</span>
+        <h2>O teu Guia de Vida</h2>
+      </div>
+      <div class="divider"></div>
+
+      <div class="card mb-20">
+        <h3>Tecnologia e Apps</h3>
+        <h4 style="color:var(--teal); margin-bottom:8px;">Como melhorar a experiência digital</h4>
+        <p>A tecnologia pode tornar o teu dia a dia muito mais confortável quando configurada corretamente. As melhores estratégias para pessoas com acromatopsia incluem:</p>
+        <ul class="tip-list">
+          <li>Usar interfaces dark mode</li>
+          <li>Reduzir brilho excessivo</li>
+          <li>Aumentar contraste</li>
+          <li>Evitar fundos demasiado claros</li>
+          <li>Usar texto bem separado do fundo</li>
+        </ul>
+      </div>
+
+      <div class="card mb-20">
+        <h3>Configurações recomendadas</h3>
+        <h4 style="color:var(--teal); margin-bottom:6px;">iPhone</h4>
+        <ul class="tip-list">
+          <li><strong>1.</strong> Definições</li>
+          <li><strong>2.</strong> Acessibilidade</li>
+          <li><strong>3.</strong> Ecrã e Tamanho do Texto</li>
+          <li><strong>4.</strong> Reduzir Ponto Branco</li>
+          <li><strong>5.</strong> Filtros de Cor</li>
+          <li><strong>6.</strong> Redução de brilho</li>
+        </ul>
+        <p style="margin-top:12px;">Estas opções ajudam a diminuir fadiga ocular, melhorar conforto visual e reduzir desconforto luminoso.</p>
+
+        <h4 style="color:var(--teal); margin-top:16px; margin-bottom:6px;">Android</h4>
+        <ul class="tip-list">
+          <li><strong>1.</strong> Definições</li>
+          <li><strong>2.</strong> Acessibilidade</li>
+          <li><strong>3.</strong> Melhorias de Visibilidade</li>
+          <li><strong>4.</strong> Alto Contraste</li>
+          <li><strong>5.</strong> Escala de Cinzentos</li>
+        </ul>
+        <p style="margin-top:12px;">Estas funções tornam o texto mais legível, as interfaces menos agressivas e a navegação mais confortável.</p>
+      </div>
+
+      <div class="card mb-20">
+        <h3>Extensões Úteis para Browser</h3>
+        <p>Estas ferramentas podem tornar texto, botões e interfaces muito mais confortáveis para os teus olhos:</p>
+        <p><strong>Dark Reader</strong> — Transforma websites claros em dark mode automaticamente.</p>
+        <p><strong>Seeing AI</strong> — Descreve objetos, ambientes e texto utilizando inteligência artificial.</p>
+        <p><strong>Color Blind Pal</strong> — Ajuda a identificar cores e objetos através da câmara.</p>
+        <p><strong>High Contrast</strong> — Melhora contraste visual em interfaces.</p>
+      </div>
+
+      <div class="two-col mb-20">
+        <div class="card">
+          <h3>Moda e Estilo</h3>
+          <p>Como escolher roupa sem depender das cores:</p>
+          <ul class="tip-list">
+            <li>Etiquetas</li>
+            <li>Organização por categorias</li>
+            <li>Padrões</li>
+            <li>Contraste de tecido</li>
+            <li>Textura</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Estratégias úteis</h3>
+          <p>Organiza roupa por:</p>
+          <ul class="tip-list">
+            <li>Tipo e Ocasião</li>
+            <li>Textura</li>
+            <li>Intensidade visual</li>
+          </ul>
+          <p style="margin-top:12px;">Assim torna-se muito mais fácil escolher combinações sem depender da cor.</p>
+        </div>
+      </div>
+
+      <div class="card mb-20">
+        <h3>Apps úteis para roupa</h3>
+        <div class="app-row">
+          <span class="app-tag">Color Blind Pal</span>
+          <span class="app-tag">Seeing AI</span>
+          <span class="app-tag">Color Name AR</span>
+        </div>
+        <p style="margin-top:12px;">Estas apps conseguem identificar cores através da câmara.</p>
+      </div>
+
+      <div class="card mb-20">
+        <h3>Alimentação e Cozinha</h3>
+        <p><strong>Carne cozinhada:</strong> Em vez da cor, verifica textura, temperatura e tempo de cozedura.</p>
+        <p><strong>Frutas maduras:</strong> Usa cheiro, toque e firmeza em vez da aparência da cor.</p>
+      </div>
+
+      <div class="two-col mb-20">
+        <div class="card">
+          <h3>Trabalho e Carreira</h3>
+          <p>Softwares com alto contraste, labels, ícones e temas acessíveis facilitam muito o trabalho.</p>
+          <p>Explicar a tua condição ajuda a criar um ambiente mais confortável e acessível.</p>
+        </div>
+        <div class="card">
+          <h3>Condução e Segurança</h3>
+          <p><strong>Semáforos:</strong> Muitas pessoas usam a posição das luzes, a intensidade e o contexto em vez da cor isolada.</p>
+          <p><strong>GPS e apps:</strong> Algumas aplicações permitem aumentar contraste, alterar esquemas de cor e usar modos acessíveis.</p>
+        </div>
+      </div>
+
+      <div class="card mb-20">
+        <h3>Saúde e Bem-estar</h3>
+        <p><strong>Sensibilidade à luz:</strong> Muitas pessoas com acromatopsia experienciam fotofobia — desconforto causado por luz intensa. Por isso, lentes especiais, ambientes escuros e brilho reduzido podem melhorar muito conforto visual.</p>
+        <p><strong>Consultas regulares:</strong> É importante acompanhar o conforto ocular, fadiga visual, adaptação luminosa e saúde ocular geral.</p>
+      </div>
+
+      <!-- ── SECTION 3 ── -->
+      <div id="curiosidades" class="section-header mb-8">
+        <span class="section-num">03</span>
+        <h2>Curiosidades sobre o teu Tipo</h2>
+      </div>
+      <div class="divider"></div>
+
+      <div class="curiosity-card mb-32">
+        <p>Pessoas com acromatopsia costumam desenvolver excelente perceção de contraste e profundidade.</p>
+        <p>Muitos detalhes visuais passam despercebidos para pessoas com visão normal, mas tornam-se extremamente evidentes para ti.</p>
+        <p>A tua visão adapta-se mais à estrutura do ambiente do que à cor.</p>
+        <p>Ambientes monocromáticos podem parecer mais naturais e confortáveis.</p>
+        <p>Algumas pessoas com acromatopsia desenvolvem maior sensibilidade a movimento e brilho.</p>
+        <p>Filmes noir, ambientes cyberpunk e designs minimalistas costumam ser visualmente mais confortáveis.</p>
+        <p>O cérebro humano consegue adaptar-se de forma impressionante mesmo sem grande perceção cromática.</p>
+        <p>Pessoas com acromatopsia frequentemente aprendem a “ler o mundo” através de luz e sombra.</p>
+      </div>
+
+      <!-- ── SECTION 4 ── -->
+      <div id="refazer" class="section-header mb-8">
+        <span class="section-num">04</span>
+        <h2>Refazer o Diagnóstico</h2>
+      </div>
+      <div class="divider"></div>
+
+      <div class="refazer-card">
+        <div class="refazer-lead">A perceção visual pode variar dependendo da <em>iluminação</em>, brilho do ecrã e ambiente à tua volta.</div>
+        <p class="refazer-body">Se sentes que este resultado não representa corretamente a tua visão, podes repetir o diagnóstico para uma análise mais precisa.</p>
+        <p class="refazer-body" style="font-weight: 500; color: var(--text-dim); margin-top: 10px;">
+          "Queres repetir o diagnóstico? Os resultados podem variar dependendo da iluminação, brilho do ecrã e condições do monitor."
+        </p>
+        <a href="#" class="btn-primary" style="margin-top: 15px;">Refazer Teste ↺</a>
+      </div>
+    </div> <!-- FIM aqualis-content-col -->
+
+    <aside class="profile-sidebar">
+      <div class="profile-sidebar-header">
+        <div class="profile-avatar">
+          <img src="../IMG/noctispfp.png" alt="Noctis"/>
+        </div>
+        <div class="profile-name-block">
+          <strong>Noctis</strong>
+          <span>Monocromatismo</span>
+        </div>
+      </div>
+      <nav class="profile-sidebar-menu">
+        <a href="#perfil-visual">1. O teu Perfil Visual</a>
+        <a href="#guia-vida">2. O teu Guia de Vida</a>
+        <a href="#curiosidades">3. Curiosidades sobre o teu Tipo</a>
+        <a href="#refazer">4. Refazer o Diagnóstico</a>
+      </nav>
+    </aside>
+
+  </div> <!-- FIM aqualis-grid-layout -->
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">
+        <div class="nav-logo-dot"></div>
+        ColorSight
+      </div>
+      <p class="footer-about">A tua percepção visual é extraordinária e envolvente. Descobrindo que és daltónico abre-se um mundo novo de compreensão.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Plataforma</h4>
+      <ul>
+        <li><a href="#">Testar Demo</a></li>
+        <li><a href="#">Tipos de Daltonismo</a></li>
+        <li><a href="#">Dungeon da Cor</a></li>
+        <li><a href="#">Herói Cromático</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Conta</h4>
+      <ul>
+        <li><a href="registo.html">Criar Conta</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="#">Perfil</a></li>
+        <li><a href="#">Resultados</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Info</h4>
+      <ul>
+        <li><a href="#">Sobre Nós</a></li>
+        <li><a href="#">Privacidade</a></li>
+        <li><a href="#">Termos</a></li>
+        <li><a href="#">Contacto</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 ColorSight. Todos os direitos reservados.</span>
+    <span>Contacto: geral@tinted.pt · +351 912 345 678</span>
+  </div>
+</footer>
+
+<script type="module" src="../JS/navbar.js"></script>
+</body>
+</html>

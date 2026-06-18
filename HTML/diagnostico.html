@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ColorSight — Diagnóstico</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="../CSS/index.css" />
+  <link rel="stylesheet" href="../CSS/style.css" />
+  <style>
+    .diag-page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 120px 24px 60px;
+    }
+
+    /* ── Progress bar ── */
+    .diag-progress-wrap {
+      width: 100%;
+      max-width: 680px;
+      margin-bottom: 40px;
+    }
+
+    .diag-progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .diag-progress-label {
+      font-family: 'Exo 2', sans-serif;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      letter-spacing: 0.5px;
+    }
+
+    .diag-progress-count {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.78rem;
+      color: var(--accent);
+    }
+
+    .diag-progress-bar {
+      height: 4px;
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .diag-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      border-radius: 99px;
+      transition: width 0.4s ease;
+    }
+
+    /* ── Card ── */
+    .diag-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 48px 40px 40px;
+      width: 100%;
+      max-width: 680px;
+      text-align: center;
+      box-shadow: 0 0 60px rgba(79, 107, 255, 0.08);
+    }
+
+    /* ── Placa Ishihara (canvas SVG) ── */
+    .diag-plate-wrap {
+      width: 280px;
+      height: 280px;
+      margin: 0 auto 36px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid var(--border);
+      box-shadow: 0 0 40px rgba(79, 107, 255, 0.12);
+    }
+
+    .diag-plate-wrap canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .diag-question {
+      font-family: 'Exo 2', sans-serif;
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+
+    /* ── Opções ── */
+    .diag-options {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .diag-opt {
+      padding: 16px 8px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .diag-opt:hover {
+      border-color: rgba(79, 107, 255, 0.5);
+      background: rgba(79, 107, 255, 0.08);
+      color: #fff;
+    }
+
+    .diag-opt.selected {
+      border-color: var(--accent);
+      background: rgba(79, 107, 255, 0.15);
+      color: #fff;
+    }
+
+    .diag-opt.nao-vejo {
+      grid-column: 1 / -1;
+      font-family: 'Exo 2', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+
+    /* ── Botão avançar ── */
+    .diag-btn-next {
+      width: 100%;
+      margin-top: 20px;
+      padding: 15px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff;
+      font-family: 'Exo 2', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+
+    .diag-btn-next:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .diag-btn-next:not(:disabled):hover {
+      opacity: 0.88;
+      transform: translateY(-1px);
+    }
+
+    /* ── Ecrã intro ── */
+    .diag-intro {
+      width: 100%;
+      max-width: 680px;
+      text-align: center;
+    }
+
+    .diag-intro-icon {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: rgba(79, 107, 255, 0.1);
+      border: 1.5px solid rgba(79, 107, 255, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: var(--accent);
+      margin: 0 auto 28px;
+    }
+
+    .diag-intro h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--text-main);
+      margin-bottom: 16px;
+    }
+
+    .diag-intro p {
+      font-family: 'Exo 2', sans-serif;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      max-width: 500px;
+      margin: 0 auto 12px;
+    }
+
+    .diag-intro-rules {
+      background: rgba(79, 107, 255, 0.06);
+      border: 1px solid rgba(79, 107, 255, 0.15);
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin: 24px 0 32px;
+      text-align: left;
+    }
+
+    .diag-intro-rules li {
+      font-family: 'Exo 2', sans-serif;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+      list-style: none;
+      padding-left: 4px;
+    }
+
+    .diag-intro-rules li::before {
+      content: '→ ';
+      color: var(--accent);
+    }
+
+    .diag-btn-start {
+      display: inline-block;
+      padding: 15px 48px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff;
+      font-family: 'Exo 2', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+
+    .diag-btn-start:hover {
+      opacity: 0.88;
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <a href="PaginaPosLogin.html" class="nav-logo">ColorSight</a>
+    <div class="nav-links">
+      <a href="PaginaPosLogin.html">Home</a>
+      <a href="sobrenos.html">Sobre Nós</a>
+      <a href="ChatBot.html">Chat Bot</a>
+      <a href="perfil.html" class="nav-cta">Perfil</a>
+    </div>
+  </nav>
+
+  <main class="diag-page">
+
+    <!-- INTRO -->
+    <div class="diag-intro" id="diag-intro">
+      <div class="diag-intro-icon"><i class="fa-solid fa-eye"></i></div>
+      <h1>Diagnóstico de Visão</h1>
+      <p>Vais responder a <strong>10 perguntas</strong> baseadas nas <strong>Placas de Ishihara</strong> — o teste
+        clínico standard para detetar daltonismo, desenvolvido pelo Dr. Shinobu Ishihara em 1917.</p>
+      <p>Cada placa mostra um número formado por pontos coloridos dispostos sobre um fundo de pontos com cores
+        complementares ao longo dos <strong>eixos de confusão cromática</strong> (Protan, Deutan, Tritan). O teu
+        objetivo é identificar o número que vês.</p>
+      <div class="diag-intro-rules">
+        <ul>
+          <li>Responde de forma espontânea, sem pensar demasiado</li>
+          <li>Se não conseguires ver nenhum número, seleciona "Não consigo ver"</li>
+          <li>Faz o teste num local com boa iluminação</li>
+          <li>O resultado é gerado automaticamente no final</li>
+        </ul>
+      </div>
+      <button class="diag-btn-start" id="btn-iniciar">Iniciar Diagnóstico →</button>
+    </div>
+
+    <!-- TESTE -->
+    <div id="diag-teste" style="display:none; width:100%; max-width:680px;">
+      <div class="diag-progress-wrap">
+        <div class="diag-progress-meta">
+          <span class="diag-progress-label">Diagnóstico de Daltonismo</span>
+          <span class="diag-progress-count" id="prog-count">1 / 10</span>
+        </div>
+        <div class="diag-progress-bar">
+          <div class="diag-progress-fill" id="prog-fill" style="width:10%"></div>
+        </div>
+      </div>
+
+      <div class="diag-card">
+        <div class="diag-plate-wrap">
+          <canvas id="diag-canvas" width="280" height="280"></canvas>
+        </div>
+        <p class="diag-question">Que número vês na imagem?</p>
+        <div class="diag-options" id="diag-options"></div>
+        <button class="diag-btn-next" id="btn-next" disabled>Próxima →</button>
+      </div>
+    </div>
+
+  </main>
+
+  <footer></footer>
+
+  <script type="module" src="../JS/VIEWS/diagnostico.js"></script>
+  <script type="module" src="../JS/navbar.js"></script>
+</body>
+
+</html>

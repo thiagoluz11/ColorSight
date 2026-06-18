@@ -1,20 +1,25 @@
 <!DOCTYPE html>
 <html lang="pt">
-<head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>ColorSight — Registo</title>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Exo+2:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="../CSS/index.css"/>
 
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ColorSight — Registo</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Exo+2:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="../CSS/index.css" />
+  <link rel="stylesheet" href="../CSS/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 </head>
+
 <body>
 
 
   <!-- ═══════ NAV ═══════ -->
   <nav>
     <a href="index.html" class="nav-logo">
-      
+
       ColorSight
     </a>
     <div class="nav-links">
@@ -25,92 +30,116 @@
     </div>
   </nav>
 
-<div class="page">
-  <div class="auth-card">
+  <div class="page">
+    <div class="auth-card">
 
-    <!-- ESQUERDA -->
-    <div class="auth-left">
-      <div class="auth-badge"><span class="auth-badge-dot"></span> Junta-te à missão</div>
+      <!-- ESQUERDA -->
+      <div class="auth-left">
+        <div class="auth-badge"><span class="auth-badge-dot"></span> Junta-te à missão</div>
 
-      <div class="auth-left-text">
-        <h2>Descobre o teu<br/><span>perfil visual.</span></h2>
-        <p>Sabia que 8% dos humanos têm daltonismo e muitos nunca souberam? O ColorSight revela o herói que representa a tua visão única.</p>
+        <div class="auth-left-text">
+          <h2>Descobre o teu<br /><span>perfil visual.</span></h2>
+          <p>Sabia que 8% dos humanos têm daltonismo e muitos nunca souberam? O ColorSight revela o herói que representa
+            a tua visão única.</p>
+        </div>
+
+        <div class="auth-img">
+          <img src="../IMG/imagemLogin.png" alt="Ilustração ColorSight" />
+        </div>
+
+        <div class="feature-list">
+          <div class="feature-item">
+            <div class="feature-icon">🎮</div> Diagnóstico visual gamificado
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">🦸</div> Herói cromático personalizado
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">💡</div> Dicas práticas para o teu dia-a-dia
+          </div>
+        </div>
       </div>
 
-      <div class="auth-img">
-        <img src="../IMG/imagemLogin.png" alt="Ilustração ColorSight"/>
+      <!-- DIREITA -->
+      <div class="auth-right">
+        <div class="auth-right-header">
+          <h1>Criar Conta</h1>
+          <p>Começa a tua jornada de autoconhecimento visual</p>
+        </div>
+
+        <div class="form-group">
+          <label for="nome">Nome do Explorador</label>
+          <input id="nome" class="plain" type="text" placeholder="Thiago Da Luz" />
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <div class="input-wrap">
+            <span class="icon"></span>
+            <input id="email" type="email" placeholder="aventureiro@gmail.com" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Código Secreto</label>
+          <div class="input-wrap">
+            <span class="icon"></span>
+            <input id="password" type="password" placeholder="••••••••" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="checkbox-legend">Tens daltonismo diagnosticado?</div>
+          <div class="checkbox-row">
+            <label class="checkbox-option" id="label-sim">
+              <input type="checkbox" id="daltonismo-sim" /> Sim
+            </label>
+            <label class="checkbox-option" id="label-nao">
+              <input type="checkbox" id="daltonismo-nao" /> Não
+            </label>
+          </div>
+        </div>
+
+        <!-- CAIXA TIPO DE DALTONISMO -->
+        <div class="form-group" id="tipo-daltonismo-container" style="display: none; margin-top: 15px;">
+          <label for="tipo-daltonismo">Qual é o teu tipo de daltonismo?</label>
+          <div class="input-wrap"
+            style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(80, 120, 255, 0.2); border-radius: 8px; padding: 4px;">
+            <select id="tipo-daltonismo"
+              style="width: 100%; padding: 8px; background: transparent; border: none; color: #fff; font-family: 'Exo 2', sans-serif; outline: none; cursor: pointer;">
+              <option value="" style="background: #0f1629; color: #fff;">-- Seleciona o Tipo --</option>
+              <option value="Protanopia" style="background: #0f1629; color: #fff;">Protanopia (Herói Pyron)</option>
+              <option value="Deuteranomalia" style="background: #0f1629; color: #fff;">Deuteranomalia (Herói Sylvaris)
+              </option>
+              <option value="Tritanopia" style="background: #0f1629; color: #fff;">Tritanopia (Herói Aqualis)</option>
+              <option value="Acromatopsia" style="background: #0f1629; color: #fff;">Acromatopsia (Herói Noctis)
+              </option>
+            </select>
+          </div>
+        </div>
+
+        <button id="btn-criar" class="btn-enter" type="button">Criar Conta &nbsp;→</button>
+
+        <p class="switch-link">Já tens conta? <a href="login.html">Faz login</a></p>
       </div>
 
-      <div class="feature-list">
-        <div class="feature-item"><div class="feature-icon">🎮</div> Diagnóstico visual gamificado</div>
-        <div class="feature-item"><div class="feature-icon">🦸</div> Herói cromático personalizado</div>
-        <div class="feature-item"><div class="feature-icon">💡</div> Dicas práticas para o teu dia-a-dia</div>
-      </div>
     </div>
-
-    <!-- DIREITA -->
-    <div class="auth-right">
-      <div class="auth-right-header">
-        <h1>Criar Conta</h1>
-        <p>Começa a tua jornada de autoconhecimento visual</p>
-      </div>
-
-      <div class="form-group">
-        <label for="nome">Nome do Explorador</label>
-        <input id="nome" class="plain" type="text" placeholder="Thiago Da Luz"/>
-      </div>
-
-      <div class="form-group">
-        <label for="email">Email</label>
-        <div class="input-wrap">
-          <span class="icon"></span>
-          <input id="email" type="email" placeholder="aventureiro@gmail.com"/>
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label for="password">Código Secreto</label>
-        <div class="input-wrap">
-          <span class="icon"></span>
-          <input id="password" type="password" placeholder="••••••••"/>
-        </div>
-      </div>
-
-      <div class="form-group">
-        <div class="checkbox-legend">Tens daltonismo diagnosticado?</div>
-        <div class="checkbox-row">
-          <label class="checkbox-option" id="label-sim">
-            <input type="checkbox" id="daltonismo-sim"/> Sim
-          </label>
-          <label class="checkbox-option" id="label-nao">
-            <input type="checkbox" id="daltonismo-nao"/> Não
-          </label>
-        </div>
-      </div>
-
-      
-
-      <button id="btn-criar" class="btn-enter" type="button">Criar Conta &nbsp;→</button>
-
-      <p class="switch-link">Já tens conta? <a href="login.html">Faz login</a></p>
-    </div>
-
   </div>
-</div>
 
-<!-- Mensagens -->
-      <div id="msg-erro" class="msg msg-erro">⚠ <span></span></div>
-      <div id="msg-sucesso" class="msg msg-sucesso">✓ <span></span></div>
+  <!-- Mensagens -->
+  <div id="msg-erro" class="msg msg-erro">⚠ <span></span></div>
+  <div id="msg-sucesso" class="msg msg-sucesso">✓ <span></span></div>
 
   <!-- ═══════ FOOTER ═══════ -->
   <footer>
     <div class="footer-top">
       <div>
         <div class="footer-logo">
-          
+
           ColorSight
         </div>
-        <p class="footer-about">A tua percepção visual é extraordinária e envolvente. Descobrindo que és daltónico abre-se um mundo novo de compreensão.</p>
+        <p class="footer-about">A tua percepção visual é extraordinária e envolvente. Descobrindo que és daltónico
+          abre-se um mundo novo de compreensão.</p>
       </div>
       <div class="footer-col">
         <h4>Plataforma</h4>
@@ -147,24 +176,26 @@
     </div>
   </footer>
 
-<!-- JS como módulo ES6 -->
-<script type="module" src="../JS/VIEWS/registo.js"></script>
+  <!-- JS como módulo ES6 -->
+  <script type="module" src="../JS/VIEWS/registo.js"></script>
+  <script type="module" src="../JS/navbar.js"></script>
 
-<!-- highlight dos checkboxes -->
-<script>
-  const checkSim  = document.getElementById('daltonismo-sim');
-  const checkNao  = document.getElementById('daltonismo-nao');
-  const labelSim  = document.getElementById('label-sim');
-  const labelNao  = document.getElementById('label-nao');
+  <!-- highlight dos checkboxes -->
+  <script>
+    const checkSim = document.getElementById('daltonismo-sim');
+    const checkNao = document.getElementById('daltonismo-nao');
+    const labelSim = document.getElementById('label-sim');
+    const labelNao = document.getElementById('label-nao');
 
-  checkSim.addEventListener('change', () => {
-    if (checkSim.checked) { checkNao.checked = false; labelNao.classList.remove('selected'); }
-    labelSim.classList.toggle('selected', checkSim.checked);
-  });
-  checkNao.addEventListener('change', () => {
-    if (checkNao.checked) { checkSim.checked = false; labelSim.classList.remove('selected'); }
-    labelNao.classList.toggle('selected', checkNao.checked);
-  });
-</script>
+    checkSim.addEventListener('change', () => {
+      if (checkSim.checked) { checkNao.checked = false; labelNao.classList.remove('selected'); }
+      labelSim.classList.toggle('selected', checkSim.checked);
+    });
+    checkNao.addEventListener('change', () => {
+      if (checkNao.checked) { checkSim.checked = false; labelSim.classList.remove('selected'); }
+      labelNao.classList.toggle('selected', checkNao.checked);
+    });
+  </script>
 </body>
+
 </html>

@@ -1,28 +1,31 @@
 <!DOCTYPE html>
 <html lang="pt">
+
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ColorSight – A tua Visão Merece uma Resposta</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
-<link rel="stylesheet" href="../CSS/style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="../CSS/style.css" />
   <style>
   </style>
 </head>
+
 <body>
 
   <!-- ═══════ NAV ═══════ -->
   <nav>
-    <a href="#" class="nav-logo">
-      
+    <a href="PaginaPosLogin.html" class="nav-logo">
       ColorSight
     </a>
     <div class="nav-links">
       <a href="PaginaPosLogin.html">Home</a>
       <a href="sobrenos.html">Sobre Nós</a>
-      <a href="">Chat Bot</a>
+      <a href="ChatBot.html">Chat Bot</a>
       <a href="perfil.html" class="nav-cta">Perfil</a>
     </div>
   </nav>
@@ -30,153 +33,202 @@
 
   <main class="dashboard-profile">
 
-  <!-- SIDEBAR -->
-  <aside class="dashboard-sidebar">
+    <!-- SIDEBAR -->
+    <aside class="dashboard-sidebar">
 
-    <div class="dashboard-logo">
-      
-      <!-- <span>ColorSight</span> -->
-    </div>
-
-    <div class="dashboard-user">
-      <div class="dashboard-user-avatar">
-        <i class="fa-solid fa-user"></i>
+      <div class="dashboard-logo">
       </div>
 
-      <div>
-  <h3 id="dashboard-user-name"></h3>
-  <span id="dashboard-user-status">Conta ativa</span>
-</div>
-    </div>
-
-    <nav class="dashboard-menu">
-
-      <a href="#" class="dashboard-link active">
-        <i class="fa-solid fa-user"></i>
-        Perfil
-      </a>
-
-      <a href="#" class="dashboard-link">
-        <i class="fa-solid fa-gear"></i>
-        Editar Dados
-      </a>
-
-      <a href="#" class="dashboard-link logout-link">
-        <i class="fa-solid fa-right-from-bracket"></i>
-        Terminar Sessão
-      </a>
-
-    </nav>
-
-  </aside>
-
-  <!-- CONTENT -->
-  <section class="dashboard-content">
-
-    <!-- HEADER -->
-    <div class="dashboard-header">
-
-      <div>
-        <span class="section-tag">Dashboard</span>
-        <h1>O teu Perfil</h1>
-      </div>
-
-      <button class="dashboard-edit-btn">
-        Editar Perfil
-      </button>
-
-    </div>
-
-    <!-- CARDS -->
-    <div class="dashboard-cards">
-
-      <!-- CARD 1 -->
-      <div class="dashboard-card">
-
-        <div class="dashboard-card-icon">
+      <div class="dashboard-user">
+        <div class="dashboard-user-avatar">
           <i class="fa-solid fa-user"></i>
         </div>
 
-        <span>Nome</span>
-        <h3 id="profile-name"></h3>
-
-      </div>
-
-      <!-- CARD 2 -->
-      <div class="dashboard-card">
-
-        <div class="dashboard-card-icon">
-          <i class="fa-solid fa-envelope"></i>
-        </div>
-
-        <span>Email</span>
-        <h2 id="profile-email"></h2>
-
-      </div>
-
-      <!-- CARD 3 -->
-      <div class="dashboard-card">
-
-        <div class="dashboard-card-icon">
-          <i class="fa-solid fa-shield"></i>
-        </div>
-
-        <span>Estado</span>
-        <h2>Conta ativa</h2>
-
-      </div>
-
-    </div>
-
-    <!-- EDITAR -->
-    <div class="dashboard-main-card">
-
-      <div class="dashboard-main-top">
         <div>
-          <span class="section-tag">Conta</span>
-          <h2>Alterar informações</h2>
+          <h3 id="dashboard-user-name"></h3>
+          <span id="dashboard-user-status">Conta ativa</span>
         </div>
       </div>
-<form class="dashboard-form" id="profile-form">
 
-  <div class="dashboard-input">
-    <label>Nome</label>
-    <input type="text" id="novo-nome">
-  </div>
+      <nav class="dashboard-menu">
 
-  <div class="dashboard-input">
-    <label>Email</label>
-    <input type="email" id="novo-email">
-  </div>
+        <a href="#" id="menu-perfil" class="dashboard-link active">
+          <i class="fa-solid fa-user"></i>
+          Perfil
+        </a>
 
-  <div class="dashboard-input">
-    <label>Password</label>
-    <input type="password" placeholder="Nova password">
-  </div>
+        <a href="#" id="menu-admin" class="dashboard-link" style="display: none;">
+          <i class="fa-solid fa-users-gear"></i>
+          Administração
+        </a>
 
-  <button type="submit" class="dashboard-save-btn">
-    Guardar Alterações
-  </button>
+        <a href="#" id="logout-btn" class="dashboard-link logout-link">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          Terminar Sessão
+        </a>
 
-</form>
+      </nav>
 
-    </div>
+    </aside>
 
-  </section>
+    <!-- CONTENT -->
+    <section class="dashboard-content">
 
-</main>
+      <!-- TAB 1: VISÃO GERAL -->
+      <div id="tab-visao-geral">
+        <!-- HEADER -->
+        <div class="dashboard-header">
+          <div>
+            <span class="section-tag">Dashboard</span>
+            <h1>O teu Perfil</h1>
+          </div>
+          
+        </div>
+
+        <!-- CARDS -->
+        <div class="dashboard-cards">
+          <!-- CARD 1 -->
+          <div class="dashboard-card">
+            <div class="dashboard-card-icon">
+              <i class="fa-solid fa-user"></i>
+            </div>
+            <span>Nome</span>
+            <h3 id="profile-name"></h3>
+          </div>
+
+          <!-- CARD 2 -->
+          <div class="dashboard-card">
+            <div class="dashboard-card-icon">
+              <i class="fa-solid fa-envelope"></i>
+            </div>
+            <span>Email</span>
+            <h2 id="profile-email" style="font-size: 1.1rem; word-break: break-all;"></h2>
+          </div>
+
+          <!-- CARD 3 -->
+          <div class="dashboard-card">
+            <div class="dashboard-card-icon">
+              <i class="fa-solid fa-shield"></i>
+            </div>
+            <span>Estado</span>
+            <h2>Conta ativa</h2>
+          </div>
+        </div>
+
+        <!-- HEROI & PROGRESSO DUNGEON -->
+        <div id="seccao-heroi-progresso-perfil" class="dashboard-form" style="grid-template-columns: 1.2fr 1fr; margin-top: 32px; display: grid; gap: 24px;">
+          <!-- CARTÃO DO HERÓI -->
+          <div class="dashboard-main-card" id="card-heroi-perfil" style="margin-top: 0; display: flex; flex-direction: column; justify-content: space-between; min-height: 340px;">
+            <!-- Carregado via JS -->
+          </div>
+
+          <!-- CARTÃO DE PROGRESSO -->
+          <div class="dashboard-main-card" id="card-progresso-perfil" style="margin-top: 0; min-height: 340px;">
+            <div class="dashboard-main-top" style="margin-bottom: 20px;">
+              <span class="section-tag">Diagnóstico</span>
+              <h2 style="font-size: 1.4rem; margin-top: 6px;">Progresso da Dungeon</h2>
+            </div>
+            <ul id="progresso-lista" style="list-style: none; display: flex; flex-direction: column; gap: 16px; padding: 0; margin: 0;">
+              <!-- Carregado via JS -->
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: EDITAR DADOS -->
+      <div id="tab-editar-dados" style="display: none;">
+        <!-- HEADER -->
+        <div class="dashboard-header">
+          <div>
+            <span class="section-tag">Conta</span>
+            <h1>Editar Dados</h1>
+          </div>
+          <button class="dashboard-edit-btn" id="btn-header-perfil">
+            Ver Perfil
+          </button>
+        </div>
+
+        <div class="dashboard-main-card">
+          <div class="dashboard-main-top">
+            <div>
+              <span class="section-tag">Segurança</span>
+              <h2>Alterar informações</h2>
+            </div>
+          </div>
+          <form class="dashboard-form" id="profile-form">
+            <div class="dashboard-input">
+              <label for="novo-nome">Nome</label>
+              <input type="text" id="novo-nome">
+            </div>
+
+            <div class="dashboard-input">
+              <label for="novo-email">Email</label>
+              <input type="email" id="novo-email">
+            </div>
+
+            <div class="dashboard-input">
+              <label for="nova-password">Nova Palavra-passe</label>
+              <input type="password" id="nova-password" placeholder="Introduz uma nova palavra-passe (mín. 6 caract.)">
+            </div>
+
+            <button type="submit" class="dashboard-save-btn">
+              Guardar Alterações
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- TAB 3: ADMINISTRAÇÃO -->
+      <div id="tab-administracao" style="display: none;">
+        <!-- HEADER -->
+        <div class="dashboard-header">
+          <div>
+            <span class="section-tag">Administração</span>
+            <h1>Painel de Administração</h1>
+          </div>
+        </div>
+
+        <div class="dashboard-main-card" style="width: 100%; overflow-x: auto; padding: 24px;">
+          <div class="dashboard-main-top" style="margin-bottom: 24px;">
+            <div>
+              <span class="section-tag">Gestão</span>
+              <h2>Utilizadores Registados</h2>
+            </div>
+          </div>
+          
+          <table style="width: 100%; border-collapse: collapse; text-align: left; color: #fff; font-family: 'Exo 2', sans-serif;">
+            <thead>
+              <tr style="border-bottom: 2px solid rgba(255,255,255,0.08); padding-bottom: 12px;">
+                <th style="padding: 12px; color: var(--text-muted); font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Nome</th>
+                <th style="padding: 12px; color: var(--text-muted); font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Email</th>
+                <th style="padding: 12px; color: var(--text-muted); font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Tipo de Visão</th>
+                <th style="padding: 12px; color: var(--text-muted); font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Progresso</th>
+                <th style="padding: 12px; color: var(--text-muted); font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; text-align: right;">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="tabela-utilizadores-body">
+              <!-- Linhas inseridas via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
 
 
 
-<!-- ═══════ FOOTER ═══════ -->
+  <!-- ═══════ FOOTER ═══════ -->
   <footer>
     <div class="footer-top">
       <div>
         <div class="footer-logo">
-          
+
           ColorSight
         </div>
-        <p class="footer-about">A tua percepção visual é extraordinária e envolvente. Descobrindo que és daltónico abre-se um mundo novo de compreensão.</p>
+        <p class="footer-about">A tua percepção visual é extraordinária e envolvente. Descobrindo que és daltónico
+          abre-se um mundo novo de compreensão.</p>
       </div>
       <div class="footer-col">
         <h4>Plataforma</h4>
@@ -213,7 +265,9 @@
     </div>
   </footer>
 
- <script type="module" src="../JS/VIEWS/perfil.js"></script>
-  
+  <script type="module" src="../JS/VIEWS/perfil.js"></script>
+  <script type="module" src="../JS/navbar.js"></script>
+
 </body>
+
 </html>

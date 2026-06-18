@@ -1,94 +1,142 @@
 /* ═══════════════════════════════════════════
    JS/VIEWS/registo.js
-   Lógica da página de registo
 ═══════════════════════════════════════════ */
-
 import Utilizador from '../MODELS/Utilizador.js';
 
-/* ── Elementos ── */
-const inputNome      = document.getElementById('nome');
-const inputEmail     = document.getElementById('email');
-const inputPassword  = document.getElementById('password');
-const checkSim       = document.getElementById('daltonismo-sim');
-const checkNao       = document.getElementById('daltonismo-nao');
-const btnCriar       = document.getElementById('btn-criar');
-const msgErro        = document.getElementById('msg-erro');
-const msgSucesso     = document.getElementById('msg-sucesso');
-
-/* ── Se já autenticado, redireciona ── */
 if (Utilizador.estaAutenticado()) {
   window.location.href = '../HTML/PaginaPosLogin.html';
 }
 
-/* ── Checkboxes mutuamente exclusivos ── */
-checkSim.addEventListener('change', () => { if (checkSim.checked) checkNao.checked = false; });
-checkNao.addEventListener('change', () => { if (checkNao.checked) checkSim.checked = false; });
-
-/* ── Mostra erro ── */
-function mostrarErro(texto) {
-  msgErro.textContent = texto;
-  msgErro.style.display = 'flex';
-  msgSucesso.style.display = 'none';
+/* ── Modais ── */
+function mostrarModalErro(mensagem) {
+  const overlay = document.createElement('div');
+  overlay.className = 'cs-modal-overlay';
+  overlay.innerHTML = `
+    <div class="cs-modal-card">
+      <div class="cs-modal-icon erro"><i class="fa-solid fa-triangle-exclamation"></i></div>
+      <h3 class="cs-modal-title">Registo Falhou</h3>
+      <p class="cs-modal-text">${mensagem}</p>
+      <button class="cs-modal-btn">Tentar Novamente</button>
+    </div>`;
+  document.body.appendChild(overlay);
+  setTimeout(() => overlay.classList.add('active'), 10);
+  const fechar = () => { overlay.classList.remove('active'); setTimeout(() => overlay.remove(), 300); };
+  overlay.querySelector('.cs-modal-btn').addEventListener('click', fechar);
+  overlay.addEventListener('click', e => { if (e.target === overlay) fechar(); });
 }
 
-/* ── Mostra sucesso ── */
-function mostrarSucesso(texto) {
-  msgSucesso.textContent = texto;
-  msgSucesso.style.display = 'flex';
-  msgErro.style.display = 'none';
+function mostrarModalSucesso(mensagem, onConfirm) {
+  const overlay = document.createElement('div');
+  overlay.className = 'cs-modal-overlay';
+  overlay.innerHTML = `
+    <div class="cs-modal-card">
+      <div class="cs-modal-icon sucesso"><i class="fa-solid fa-circle-check"></i></div>
+      <h3 class="cs-modal-title">Conta Criada!</h3>
+      <p class="cs-modal-text">${mensagem}</p>
+      <button class="cs-modal-btn">Continuar →</button>
+    </div>`;
+  document.body.appendChild(overlay);
+  setTimeout(() => overlay.classList.add('active'), 10);
+  overlay.querySelector('.cs-modal-btn').addEventListener('click', () => {
+    overlay.classList.remove('active');
+    setTimeout(() => { overlay.remove(); if (onConfirm) onConfirm(); }, 300);
+  });
 }
 
-/* ── Limpa erros ao digitar ── */
-[inputNome, inputEmail, inputPassword].forEach(input => {
-  input.addEventListener('input', () => { msgErro.style.display = 'none'; });
+/* ── Checkboxes daltonismo ── */
+const checkSim = document.getElementById('daltonismo-sim');
+const checkNao = document.getElementById('daltonismo-nao');
+const labelSim = document.getElementById('label-sim');
+const labelNao = document.getElementById('label-nao');
+const tipoContainer = document.getElementById('tipo-daltonismo-container');
+
+checkSim.addEventListener('change', () => {
+  if (checkSim.checked) { 
+    checkNao.checked = false; 
+    labelNao.classList.remove('selected'); 
+  }
+  labelSim.classList.toggle('selected', checkSim.checked);
+  if (tipoContainer) {
+    tipoContainer.style.display = checkSim.checked ? 'block' : 'none';
+  }
+});
+checkNao.addEventListener('change', () => {
+  if (checkNao.checked) { 
+    checkSim.checked = false; 
+    labelSim.classList.remove('selected'); 
+  }
+  labelNao.classList.toggle('selected', checkNao.checked);
+  if (tipoContainer) {
+    tipoContainer.style.display = 'none';
+    const selectTipo = document.getElementById('tipo-daltonismo');
+    if (selectTipo) selectTipo.value = '';
+  }
 });
 
-/* ── Submissão ── */
-btnCriar.addEventListener('click', async () => {
-  const nome      = inputNome.value.trim();
-  const email     = inputEmail.value.trim();
-  const password  = inputPassword.value;
-  const daltonismo = checkSim.checked ? 'Sim' : checkNao.checked ? 'Não' : null;
+/* ── Form ── */
+const btnRegistar = document.getElementById('btn-criar');
 
-  /* validações */
-  if (!nome || !email || !password) {
-    mostrarErro('Preenche todos os campos obrigatórios.');
-    return;
+function tentarRegistar() {
+  const nome      = document.getElementById('nome').value.trim();
+  const email     = document.getElementById('email').value.trim();
+  const password  = document.getElementById('password').value;
+  const daltonismo = checkSim.checked ? true : checkNao.checked ? false : null;
+
+  if (!nome || !email || !password) { mostrarModalErro('Preenche todos os campos.'); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))  { mostrarModalErro('Introduz um email válido.'); return; }
+  if (password.length < 6)  { mostrarModalErro('A palavra-passe deve ter pelo menos 6 caracteres.'); return; }
+  if (daltonismo === null)   { mostrarModalErro('Indica se és daltónico ou não.'); return; }
+
+  let tipo = null;
+  let heroi = null;
+  let nivel1Completo = false;
+  let nivel2Completo = false;
+  let nivel3Completo = false;
+
+  if (daltonismo === true) {
+    const selectTipo = document.getElementById('tipo-daltonismo');
+    tipo = selectTipo ? selectTipo.value : '';
+    if (!tipo) {
+      mostrarModalErro('Por favor, seleciona o teu tipo de daltonismo.');
+      return;
+    }
+    
+    // Mapeamento de tipo para o seu respetivo herói
+    if (tipo === 'Protanopia') heroi = 'Pyron';
+    else if (tipo === 'Deuteranomalia') heroi = 'Sylvaris';
+    else if (tipo === 'Tritanopia') heroi = 'Aqualis';
+    else if (tipo === 'Acromatopsia') heroi = 'Noctis';
+    
+    // Desbloqueia os níveis já que o utilizador já sabe a sua condição
+    nivel1Completo = true;
+    nivel2Completo = true;
+    nivel3Completo = true;
+  } else {
+    tipo = 'Visão cromática normal';
+    heroi = 'Chromis';
   }
-
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!emailRegex.test(email)) {
-    mostrarErro('Introduz um email válido.');
-    return;
-  }
-
-  if (password.length < 6) {
-    mostrarErro('A palavra-passe deve ter pelo menos 6 caracteres.');
-    return;
-  }
-
-  if (!daltonismo) {
-    mostrarErro('Indica se tens daltonismo diagnosticado.');
-    return;
-  }
-
-  /* loading */
-  btnCriar.textContent = 'A registar…';
-  btnCriar.disabled = true;
 
   try {
-    const novoUser = await Utilizador.registar({ nome, email, password, daltonismo });
-
+    const novoUser = Utilizador.registar({ 
+      nome, email, password, daltonismo, tipo, heroi,
+      nivel1Completo, nivel2Completo, nivel3Completo 
+    });
     Utilizador.guardarSessao(novoUser);
-    mostrarSucesso(`Conta criada! Bem-vindo, ${novoUser.nome}! A redirecionar…`);
-
-    setTimeout(() => {
+    
+    mostrarModalSucesso(`Bem-vindo ao ColorSight, ${novoUser.nome}!`, () => {
       window.location.href = '../HTML/PaginaPosLogin.html';
-    }, 1400);
-
+    });
   } catch (err) {
-    mostrarErro(err.message || 'Erro ao criar conta. Tenta novamente.');
-    btnCriar.textContent = 'Criar Conta →';
-    btnCriar.disabled = false;
+    mostrarModalErro(err.message || 'Erro ao criar conta. Tenta novamente.');
   }
-});
+}
+
+if (btnRegistar) {
+  btnRegistar.addEventListener('click', tentarRegistar);
+}
+const passwordInput = document.getElementById('password');
+if (passwordInput) {
+  passwordInput.addEventListener('keydown', e => {
+    if (e.key === 'Enter') tentarRegistar();
+  });
+}

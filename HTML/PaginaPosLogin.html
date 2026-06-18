@@ -20,7 +20,7 @@
       ColorSight
     </a>
     <div class="nav-links">
-      <a href="index.html">Home</a>
+      <a href="PaginaPosLogin.html">Home</a>
       <a href="sobrenos.html">Sobre Nós</a>
       <a href="ChatBot.html">Chat Bot</a>
       <a href="perfil.html" class="nav-cta">Perfil</a>
@@ -28,6 +28,12 @@
   </nav>
 
   <main class="dashboard-page">
+    <!-- Glowing background atmosphere -->
+    <div class="dashboard-bg-glows">
+      <div class="glow-orb blue"></div>
+      <div class="glow-orb purple"></div>
+      <div class="glow-orb pink"></div>
+    </div>
 
   <section class="dashboard-hero">
     <div class="welcome-block">
@@ -84,9 +90,22 @@
     </div>
 
     <div class="tests-map">
+      <!-- Neon connecting pathway -->
+      <svg class="dungeon-path-svg" viewBox="0 0 1100 1100" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0;">
+        <path d="M 255 125 Q 560 255 865 385 T 255 665 Q 560 805 865 945" fill="none" stroke="rgba(79, 107, 255, 0.08)" stroke-width="6" stroke-dasharray="12 12"></path>
+        <path d="M 255 125 Q 560 255 865 385 T 255 665 Q 560 805 865 945" fill="none" stroke="url(#neon-gradient)" stroke-width="4" stroke-dasharray="10 10" class="neon-path"></path>
+        <defs>
+          <linearGradient id="neon-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#00d4ff"></stop>
+            <stop offset="33%" stop-color="#f5a623"></stop>
+            <stop offset="66%" stop-color="#e85d5d"></stop>
+            <stop offset="100%" stop-color="#7c3aed"></stop>
+          </linearGradient>
+        </defs>
+      </svg>
 
       <!-- CARD 1 -->
-      <div class="dungeon-card active-test reveal"
+      <div id="card-nivel1" class="dungeon-card active-test reveal"
         style="--card-glow: rgba(0,212,255,0.2);">
 
         <div class="dungeon-card-glow"></div>
@@ -105,7 +124,7 @@
         </div>
 
         <div class="dungeon-title">
-          Identificar as Cores
+          Placas de Ishihara
         </div>
 
         <div class="dungeon-desc">
@@ -113,7 +132,7 @@
           a tua jornada cromática.
         </div>
 
-        <a href="login.html"
+        <a href="diagnostico.html"
           class="btn-dungeon"
           style="
           --card-btn:rgba(0,212,255,0.1);
@@ -127,7 +146,7 @@
       </div>
 
       <!-- CARD 2 -->
-      <div class="dungeon-card locked test-right reveal reveal-delay-1"
+      <div id="card-nivel2" class="dungeon-card locked test-right reveal reveal-delay-1"
         style="--card-glow:rgba(245,166,35,0.15);">
 
         <div class="dungeon-card-glow"></div>
@@ -150,7 +169,7 @@
         </div>
 
         <div class="dungeon-title">
-          Distinguir Padrões
+          Painel de Cores D-15
         </div>
 
         <div class="dungeon-desc">
@@ -171,7 +190,7 @@
       </div>
 
       <!-- CARD 3 -->
-      <div class="dungeon-card locked test-left reveal reveal-delay-2"
+      <div id="card-nivel3" class="dungeon-card locked test-left reveal reveal-delay-2"
         style="--card-glow:rgba(232,93,93,0.15);">
 
         <div class="dungeon-card-glow"></div>
@@ -194,7 +213,7 @@
         </div>
 
         <div class="dungeon-title">
-          Mistura de Cores
+          Correspondência de Cores
         </div>
 
         <div class="dungeon-desc">
@@ -215,7 +234,7 @@
       </div>
 
       <!-- CARD 4 -->
-      <div class="dungeon-card locked test-final reveal reveal-delay-3"
+      <div id="card-final" class="dungeon-card locked test-final reveal reveal-delay-3"
         style="--card-glow:rgba(124,58,237,0.15);">
 
         <div class="dungeon-card-glow"></div>
@@ -238,7 +257,7 @@
         </div>
 
         <div class="dungeon-title">
-          Revelar o Herói
+          Revelação do Herói
         </div>
 
         <div class="dungeon-desc">
@@ -313,5 +332,6 @@
 
 
 <script type="module" src="../JS/VIEWS/PaginaPosLogin.js"></script>
+<script type="module" src="../JS/navbar.js"></script>
 </body>
 </html>

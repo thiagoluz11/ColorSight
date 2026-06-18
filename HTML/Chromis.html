@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ColorSight — Revelação do Herói</title>
+<link rel="stylesheet" href="../CSS/index.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Nunito:wght@300;400;600;700&family=Orbitron:wght@600;800&display=swap" rel="stylesheet"/>
+<style>
+  .hero-img {
+    display: block !important;
+    width: 100% !important;
+    max-width: 1100px !important;
+    height: auto !important;
+    margin: 0 auto 40px !important;
+    border-radius: 0 0 24px 24px !important;
+    align-self: center !important;
+  }
+  .aqualis-grid-layout {
+    display: grid;
+    grid-template-columns: 1fr 260px;
+    gap: 32px;
+    align-items: start;
+    width: 100%;
+  }
+  .aqualis-content-col {
+    min-width: 0;
+  }
+  /* Blue theme overrides for Chromis */
+  .profile-sidebar {
+    background: #4f6bff !important;
+    color: #fff !important;
+    box-shadow: 0 8px 32px rgba(79, 107, 255, 0.25) !important;
+    border: none !important;
+  }
+  .profile-sidebar-header strong {
+    color: #fff !important;
+  }
+  .profile-sidebar-header span {
+    color: rgba(255, 255, 255, 0.8) !important;
+  }
+  .profile-name-block::before {
+    color: rgba(255, 255, 255, 0.72) !important;
+    content: 'o teu heroi interno é :' !important;
+  }
+  .profile-sidebar-menu::before {
+    color: rgba(255, 255, 255, 0.65) !important;
+  }
+  .profile-sidebar-menu a {
+    color: #fff !important;
+  }
+  .profile-sidebar-menu a:hover,
+  .profile-sidebar-menu a.active {
+    color: #fff !important;
+    background: rgba(255, 255, 255, 0.15) !important;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <a href="index.html" class="nav-logo">
+      ColorSight
+    </a>
+    <div class="nav-links">
+      <a href="PaginaPosLogin.html">Home</a>
+      <a href="sobrenos.html">Sobre Nós</a>
+      <a href="ChatBot.html">Chat Bot</a>
+      <a href="perfil.html" class="nav-cta">Perfil</a>
+    </div>
+  </nav>
+
+<!-- BANNER -->
+<img class="hero-img" src="../IMG/Group 142.png" alt="Herói Chromis"/>
+
+<main>
+  <div class="aqualis-grid-layout">
+    <div class="aqualis-content-col">
+
+      <!-- ── SECTION 1 ── -->
+      <div id="perfil-visual" class="section-header mb-8">
+        <span class="section-num">01</span>
+        <h2>O teu Perfil Visual</h2>
+      </div>
+      <div class="divider"></div>
+
+      <div class="card mb-20">
+        <h3>O que é a tua condição?</h3>
+        <p>A tua perceção visual consegue distinguir corretamente as principais cores do espectro visível.</p>
+        <p>Os teus olhos interpretam as cores de forma equilibrada, permitindo uma perceção cromática completa:</p>
+        <div class="condition-grid">
+          <div class="condition-tag"><span class="dot" style="background-color: #ff4a4a; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 8px;"></span> Vermelho</div>
+          <div class="condition-tag"><span class="dot" style="background-color: #2ed573; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 8px;"></span> Verde</div>
+          <div class="condition-tag"><span class="dot" style="background-color: #1e90ff; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 8px;"></span> Azul</div>
+        </div>
+      </div>
+
+      <div class="card mb-20">
+        <h3>O que consegues reconhecer com naturalidade:</h3>
+        <ul class="tip-list" style="margin-top: 10px;">
+          <li><strong>Nuances subtis:</strong> Distinguir variações muito leves de tons e matizes.</li>
+          <li><strong>Profundidade cromática:</strong> Perceber o volume e a tridimensionalidade através das cores.</li>
+          <li><strong>Contraste:</strong> Diferenciar nitidamente os limites entre cores e fundos.</li>
+          <li><strong>Iluminação:</strong> Adaptar a perceção da cor sob diferentes fontes de luz.</li>
+        </ul>
+      </div>
+
+      <!-- ── SECTION 2 ── -->
+      <div id="habilidades-carreiras" class="section-header mb-8">
+        <span class="section-num">02</span>
+        <h2>Habilidades e Carreiras Cromáticas</h2>
+      </div>
+      <div class="divider"></div>
+
+      <div class="card mb-20">
+        <h3>Super-capacidades e Profissões de Elite</h3>
+        <p>Por teres uma visão equilibrada das três cores primárias (tricromacia), tens acesso a especializações profissionais exigentes no que toca à distinção cromática:</p>
+        <ul class="tip-list" style="margin-top: 10px;">
+          <li><strong>Aviação e Navegação:</strong> Capacidade crítica de leitura de sinalizações e luzes de pista de voo em condições adversas.</li>
+          <li><strong>Design, Arte e Moda:</strong> Calibração de cores e sensibilidade real de contraste para criar paletas acessíveis e designs impactantes.</li>
+          <li><strong>Medicina e Diagnóstico:</strong> Diferenciação subtil de tecidos corporais, fluidos e reações químicas em testes laboratoriais.</li>
+        </ul>
+      </div>
+
+      <!-- ── SECTION 3 ── -->
+      <div id="saude-visual" class="section-header mb-8">
+        <span class="section-num">03</span>
+        <h2>Preservação e Saúde Visual</h2>
+      </div>
+      <div class="divider"></div>
+
+      <div class="card mb-20">
+        <h3>Como proteger a tua Visão Normal</h3>
+        <ul class="tip-list" style="margin-top: 10px;">
+          <li><strong>Regra 20-20-20:</strong> A cada 20 minutos de uso de ecrã, foca um objeto a 20 pés (cerca de 6 metros) por pelo menos 20 segundos para relaxar os músculos ciliares.</li>
+          <li><strong>Filtros e Ergonomia:</strong> Utiliza o modo escuro em ambientes pouco iluminados e reduz a emissão de luz azul para minimizar a fadiga visual.</li>
+          <li><strong>Check-ups de Acuidade:</strong> Visita o oftalmologista anualmente para monitorizar a saúde da retina e detetar preventivamente alterações na visão com a idade.</li>
+        </ul>
+      </div>
+
+      <!-- ── SECTION 4 ── -->
+      <div id="curiosidades" class="section-header mb-8">
+        <span class="section-num">04</span>
+        <h2>Curiosidades sobre o teu Tipo</h2>
+      </div>
+      <div class="divider"></div>
+
+      <div class="curiosity-card mb-32">
+        <p>A visão humana consegue distinguir milhões de combinações de cores.</p>
+        <p>O cérebro interpreta profundidade, contraste e iluminação em simultâneo.</p>
+        <p>Pessoas com visão cromática equilibrada tendem a perceber diferenças subtis entre tons.</p>
+        <p>A cor influencia emoções, atenção e conforto visual.</p>
+        <p><strong>Privilégio Evolutivo:</strong> Enquanto cerca de 8% da população masculina mundial apresenta algum tipo de daltonismo, a visão normal (tricromática) permite usufruir da totalidade do espectro visível sem barreiras.</p>
+        <p><strong>Sensibilidade Cromática:</strong> A nossa visão evoluiu com especial aptidão para detetar contrastes na natureza, como frutas coloridas entre a folhagem verde.</p>
+        <p><strong>Constância de Cor:</strong> O teu cérebro realiza uma calibração automática (balanço de brancos) que te permite perceber uma cor com o mesmo tom mesmo sob fontes de luz muito diferentes (ex. sol direto vs lâmpada fluorescente).</p>
+        <p><strong>Processamento Neuronal:</strong> A percepção visual de cores consome uma parte massiva do córtex visual do cérebro, interpretando comprimentos de onda em milissegundos para criar o teu mundo colorido.</p>
+        <p><strong>Adaptabilidade de Luz:</strong> Pessoas com visão normal conseguem transitar com precisão entre a visão a cores em alta luz (cones) e a visão monocromática de alta sensibilidade na penumbra (bastonetes).</p>
+      </div>
+
+      <!-- ── SECTION 5 ── -->
+      <div id="refazer" class="section-header mb-8">
+        <span class="section-num">05</span>
+        <h2>Refazer o Diagnóstico</h2>
+      </div>
+      <div class="divider"></div>
+
+      <div class="refazer-card">
+        <div class="refazer-lead">A perceção visual pode variar dependendo da <em>iluminação</em>, brilho do ecrã e ambiente à tua volta.</div>
+        <p class="refazer-body">Se sentes que este resultado não representa corretamente a tua visão, podes repetir o diagnóstico para uma análise mais precisa.</p>
+        <p class="refazer-body" style="font-weight: 500; color: var(--text-dim); margin-top: 10px;">
+          "Queres repetir o diagnóstico? Os resultados podem variar dependendo da iluminação, brilho do ecrã e condições do monitor."
+        </p>
+        <a href="#" class="btn-primary" style="margin-top: 15px;">Refazer Teste ↺</a>
+      </div>
+    </div> <!-- FIM aqualis-content-col -->
+
+    <aside class="profile-sidebar">
+      <div class="profile-sidebar-header">
+        <div class="profile-avatar">
+          <img src="../IMG/ChromisAvatar.png" alt="Chromis"/>
+        </div>
+        <div class="profile-name-block">
+          <strong>Chromis</strong>
+          <span>Visão Cromática Normal</span>
+        </div>
+      </div>
+      <nav class="profile-sidebar-menu">
+        <a href="#perfil-visual">1. O teu Perfil Visual</a>
+        <a href="#habilidades-carreiras">2. Habilidades e Carreiras Cromáticas</a>
+        <a href="#saude-visual">3. Preservação e Saúde Visual</a>
+        <a href="#curiosidades">4. Curiosidades sobre o teu Tipo</a>
+        <a href="#refazer">5. Refazer o Diagnóstico</a>
+      </nav>
+    </aside>
+
+  </div> <!-- FIM aqualis-grid-layout -->
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">
+        <div class="nav-logo-dot"></div>
+        ColorSight
+      </div>
+      <p class="footer-about">A tua percepção visual é extraordinária e envolvente. Descobrindo que és daltónico abre-se um mundo novo de compreensão.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Plataforma</h4>
+      <ul>
+        <li><a href="#">Testar Demo</a></li>
+        <li><a href="#">Tipos de Daltonismo</a></li>
+        <li><a href="#">Dungeon da Cor</a></li>
+        <li><a href="#">Herói Cromático</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Conta</h4>
+      <ul>
+        <li><a href="registo.html">Criar Conta</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="#">Perfil</a></li>
+        <li><a href="#">Resultados</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Info</h4>
+      <ul>
+        <li><a href="#">Sobre Nós</a></li>
+        <li><a href="#">Privacidade</a></li>
+        <li><a href="#">Termos</a></li>
+        <li><a href="#">Contacto</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 ColorSight. Todos os direitos reservados.</span>
+    <span>Contacto: geral@tinted.pt · +351 912 345 678</span>
+  </div>
+</footer>
+
+<script type="module" src="../JS/navbar.js"></script>
+</body>
+</html>

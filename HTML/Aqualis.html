@@ -1,438 +1,333 @@
 <!DOCTYPE html>
 <html lang="pt">
+
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>ColorSight — Revelação do Herói</title>
-<link rel="stylesheet" href="../CSS/index.css"/>
-<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Nunito:wght@300;400;600;700&family=Orbitron:wght@600;800&display=swap" rel="stylesheet"/>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ColorSight — Revelação do Herói</title>
+  <link rel="stylesheet" href="../CSS/index.css" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Nunito:wght@300;400;600;700&family=Orbitron:wght@600;800&display=swap"
+    rel="stylesheet" />
+  <style>
+    .hero-img {
+      display: block !important;
+      width: 100% !important;
+      max-width: 1100px !important;
+      height: auto !important;
+      margin: 0 auto 40px !important;
+      border-radius: 0 0 24px 24px !important;
+      align-self: center !important;
+    }
+
+    .aqualis-grid-layout {
+      display: grid;
+      grid-template-columns: 1fr 260px;
+      gap: 32px;
+      align-items: start;
+      width: 100%;
+    }
+
+    .aqualis-content-col {
+      min-width: 0;
+    }
+  </style>
 </head>
+
 <body>
 
-<!-- NAVBAR -->
-<nav>
-    <a href="#" class="nav-logo">
-      <div class="nav-logo-dot"></div>
+  <!-- NAVBAR -->
+  <nav>
+    <a href="index.html" class="nav-logo">
       ColorSight
     </a>
     <div class="nav-links">
-      <a href="index.html">Home</a>
+      <a href="PaginaPosLogin.html">Home</a>
       <a href="sobrenos.html">Sobre Nós</a>
-      <a href="">Chat Bot</a>
+      <a href="ChatBot.html">Chat Bot</a>
       <a href="perfil.html" class="nav-cta">Perfil</a>
     </div>
   </nav>
 
-<!-- BANNER -->
-<img class="hero-img" src="../IMG/Aqualis.png" alt="Herói Aqualis"/>
+  <!-- BANNER -->
+  <img class="hero-img" src="../IMG/Aqualis.png" alt="Herói Aqualis" />
 
-<main>
+  <main>
+    <div class="aqualis-grid-layout">
+      <div class="aqualis-content-col">
 
-  <!-- ── SECTION 1 ── -->
-  <div id="perfil-visual" class="section-header mb-8">
-    <span class="section-num">01</span>
-    <h2>O teu Perfil Visual</h2>
-  </div>
-  <div class="divider"></div>
-
-  <div class="profile-grid mb-48">
-
-    <!-- COLUNA ESQUERDA -->
-    <div>
-      <div class="card mb-20">
-        <h3>O que é a tua condição?</h3>
-        <p>A tritanomalia é um tipo de daltonismo que afeta principalmente a distinção entre tons azuis e verdes, e por vezes também algumas combinações de cor de forma diferente.</p>
-        <p>Podes ter mais facilidade em distinguir algumas cores do que outras:</p>
-        <div class="condition-grid">
-          <div class="condition-tag"><span class="dot"></span> violetas</div>
-          <div class="condition-tag"><span class="dot"></span> verdes claros</div>
-          <div class="condition-tag"><span class="dot"></span> azuis e verdes</div>
-          <div class="condition-tag"><span class="dot"></span> amarelos e rosas</div>
+        <!-- ── SECTION 1 ── -->
+        <div id="perfil-visual" class="section-header mb-8">
+          <span class="section-num">01</span>
+          <h2>O teu Perfil Visual</h2>
         </div>
-        <p style="margin-top:12px;">O teu sistema nervoso processa alterações nas cores responsáveis pela perceção das tuas áreas sensíveis.</p>
-      </div>
+        <div class="divider"></div>
 
-      <div class="card mb-20">
-        <h3>Dificuldades comuns</h3>
-        <p>Algumas áreas onde podes ter mais dificuldades:</p>
-        <ul class="tip-list">
-          <li>Algumas cores podem parecer mais acinzentadas</li>
-          <li>Certas cores podem parecer mais próximas do cinzento</li>
-          <li>Mapas a cores podem ser mais difíceis de ler</li>
-          <li>Contraste de cores podes sentir diferente</li>
-          <li>Distinguir luminosidade e contraste</li>
-          <li>Semáforos</li>
-          <li>Jardins e a natureza</li>
-        </ul>
-      </div>
+        <div class="card mb-20">
+          <h3>O que é a tua condição?</h3>
+          <p>A tritanomalia é um tipo raro de daltonismo que afeta principalmente a distinção entre tons azuis e
+            amarelos.</p>
+          <p>O teu cérebro interpreta algumas combinações de cor de forma diferente, especialmente:</p>
+          <div class="condition-grid">
+            <div class="condition-tag"><span class="dot"></span> azuis</div>
+            <div class="condition-tag"><span class="dot"></span> violetas</div>
+            <div class="condition-tag"><span class="dot"></span> verdes claros</div>
+            <div class="condition-tag"><span class="dot"></span> amarelos</div>
+          </div>
+          <p style="margin-top:12px;">Isto acontece devido a alterações nos cones responsáveis pela perceção dos tons
+            azuis.</p>
+        </div>
 
-      <div class="card mb-20">
-        <h3>Percentagem da população afetada</h3>
-        <p>Os teus resultados mostram uma dificuldade moderada na diferenciação entre tons frios, especialmente azuis e verdes neon.</p>
-        <p>Dependendo da intensidade das condições, podes ter maior ou menor perceção de brilho e detalho visual.</p>
-      </div>
+        <div class="card mb-20">
+          <h3>Como vês o mundo</h3>
+          <p>Para ti:</p>
+          <ul class="tip-list">
+            <li>alguns azuis podem parecer mais esverdeados</li>
+            <li>certos amarelos podem perder intensidade</li>
+            <li>roxos e rosas podem tornar-se semelhantes</li>
+            <li>contrastes frios podem parecer diferentes</li>
+          </ul>
+          <p style="margin-top:12px;">Mesmo assim, o teu cérebro adapta-se usando profundidade, brilho, contraste e
+            formas para compreender melhor o ambiente.</p>
+        </div>
 
-      <div class="card">
-        <h3>Grau de Severidade</h3>
-        <span class="severity-badge badge-moderate">Moderado</span>
-        <p style="margin-top:12px;">Os teus resultados mostram uma dificuldade moderada na distinção de certas quarenta, especialmente na perceção de certos vermelhos com outros tons claros.</p>
-        <p>Esta classificação determina formas mais adaptadas de comparar suave visualização.</p>
-      </div>
-    </div>
-    <!-- FIM COLUNA ESQUERDA -->
+        <div class="card mb-20">
+          <h3>Percentagem da população afetada</h3>
+          <p>Os teus resultados mostram dificuldade moderada na differentiation entre tons frios, especialmente azuis e
+            amarelos.</p>
+          <p>Apesar disso, demonstraste excelente perceção de brilho e detalhe visual.</p>
+        </div>
 
-    <!-- COLUNA DIREITA — SIDEBAR -->
-    <div>
-      <div class="profile-sidebar">
+
+        <!-- ── SECTION 2 ── -->
+        <div id="guia-vida" class="section-header mb-8">
+          <span class="section-num">02</span>
+          <h2>O teu Guia de Vida</h2>
+        </div>
+        <div class="divider"></div>
+
+        <div class="card mb-20">
+          <h3>Tecnologia e Apps</h3>
+          <h4 style="color:var(--teal); margin-bottom:8px;">Filtros de Cor Recomendados para Tritanopia</h4>
+          <p>Ativar filtros de acessibilidade pode ajudar a aumentar contraste e tornar elementos mais fáceis de
+            identificar no dia a dia.</p>
+
+          <h4 style="color:var(--teal); margin-bottom:6px;">iPhone (iOS)</h4>
+          <ul class="tip-list">
+            <li><strong>1.</strong> Abrir Definições</li>
+            <li><strong>2.</strong> Entrar em Acessibilidade</li>
+            <li><strong>3.</strong> Selecionar Ecrã e Tamanho do Texto</li>
+            <li><strong>4.</strong> Carregar em Filtros de Cor</li>
+            <li><strong>5.</strong> Ativar Filtros de Cor</li>
+            <li><strong>6.</strong> Escolher Filtro para Tritanopia</li>
+          </ul>
+          <p style="margin-top:12px;">Este modo ajuda a diferenciar melhor tons quentes e melhora a perceção de
+            contraste em aplicações, jogos e websites.</p>
+
+          <h4 style="color:var(--teal); margin-top:16px; margin-bottom:6px;">Android</h4>
+          <ul class="tip-list">
+            <li><strong>1.</strong> Abrir Definições</li>
+            <li><strong>2.</strong> Entrar em Acessibilidade</li>
+            <li><strong>3.</strong> Selecionar Correção de Cor</li>
+            <li><strong>4.</strong> Ativar a funcionalidade</li>
+            <li><strong>5.</strong> Escolher Tritanopia</li>
+          </ul>
+          <p style="margin-top:12px;">O Android irá adaptar automaticamente várias cores do sistema para facilitar a
+            visualização.</p>
+        </div>
+
+        <div class="card mb-20">
+          <h3>Extensões Úteis para Browser</h3>
+          <p>Estas ferramentas podem tornar texto, botões e interfaces muito mais confortáveis para os teus olhos:</p>
+          <p><strong>Colorblindly</strong> — Extensão que ajusta cores de websites em tempo real para melhorar a leitura
+            e a navegação.</p>
+          <p><strong>Let's Get Color Blind</strong> — Permite aplicar filtros visuais e adaptar contraste em páginas
+            web.</p>
+          <p><strong>WCAG Contrast Checker</strong> — Ajuda a identificar elementos com baixo contraste e melhora
+            acessibilidade visual em websites.</p>
+        </div>
+
+        <div class="two-col mb-20">
+          <div class="card">
+            <h3>Moda e Estilo</h3>
+            <p>Como escolher roupa sem depender das cores:</p>
+            <ul class="tip-list">
+              <li>Contraste de brilho</li>
+              <li>Uso de etiquetas nas peças</li>
+              <li>Combinações neutras</li>
+              <li>Apoiar-se nos padrões de roupas</li>
+              <li>Prestar atenção às texturas</li>
+            </ul>
+            <h4 style="color:var(--teal); margin-top:12px; margin-bottom:6px;">Tons recomendados (mais fáceis de
+              distinguir):</h4>
+            <div class="app-row">
+              <span class="app-tag">Branco</span>
+              <span class="app-tag">Preto</span>
+              <span class="app-tag">Vermelho escuro</span>
+              <span class="app-tag">Cyan forte</span>
+              <span class="app-tag">Azul profundo</span>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Organiza o guarda-roupa</h3>
+            <p>Separar roupa por:</p>
+            <ul class="tip-list">
+              <li>Etiquetas</li>
+              <li>Categorias</li>
+              <li>Textura</li>
+              <li>Posição no armário</li>
+            </ul>
+            <p style="margin-top:12px;">Isto facilita muito o teu dia a dia.</p>
+          </div>
+        </div>
+
+        <div class="card mb-20">
+          <h3>Apps úteis para roupa</h3>
+          <div class="app-row">
+            <span class="app-tag">Color Blind Pal</span>
+            <span class="app-tag">Seeing AI</span>
+            <span class="app-tag">Color Name AR</span>
+          </div>
+          <p style="margin-top:12px;">Estas apps conseguem identificar cores através da câmara.</p>
+        </div>
+
+        <div class="card mb-20">
+          <h3>Alimentação e Cozinha</h3>
+          <p><strong>Carne cozinhada:</strong> Em vez da cor, verifica textura, temperatura e tempo de cozedura.</p>
+          <p><strong>Frutas maduras:</strong> Usa cheiro, toque e firmeza em vez da aparência da cor.</p>
+        </div>
+
+        <div class="two-col mb-20">
+          <div class="card">
+            <h3>Trabalho e Carreira</h3>
+            <p>Softwares com alto contraste, labels, ícones e temas acessíveis facilitam muito o trabalho.</p>
+            <p>Explicar a tua condição ajuda a criar um ambiente mais confortável e acessível.</p>
+          </div>
+          <div class="card">
+            <h3>Condução e Segurança</h3>
+            <p><strong>Semáforos:</strong> Muitas pessoas usam a posição das luzes, a intensidade e o contexto em vez da
+              cor isolada.</p>
+            <p><strong>GPS e apps:</strong> Algumas aplicações permitem aumentar contraste, alterar esquemas de cor e
+              usar modos acessíveis.</p>
+          </div>
+        </div>
+
+        <div class="card mb-20">
+          <h3>Saúde e Bem-estar</h3>
+          <p><strong>Consultas oftalmológicas:</strong> Ajudam a acompanhar a saúde visual regular.</p>
+          <p><strong>Uso de óculos especiais:</strong> Algumas lentes podem aumentar contraste e melhorar a
+            diferenciação de tons, embora não curem o daltonismo.</p>
+          <p><strong>Explicar aos outros:</strong> Falar sobre a tua condição ajuda amigos e familiares a compreender
+            melhor a tua experiência visual.</p>
+        </div>
+
+        <!-- ── SECTION 3 ── -->
+        <div id="curiosidades" class="section-header mb-8">
+          <span class="section-num">03</span>
+          <h2>Curiosidades sobre o teu Tipo</h2>
+        </div>
+        <div class="divider"></div>
+
+        <div class="curiosity-card mb-32">
+          <p>A tritanopia é um dos tipos mais raros de daltonismo existentes.</p>
+          <p>Pessoas com tritanopia costumam perceber diferenças de brilho melhor do que diferenças entre azul e
+            amarelo.</p>
+          <p>Ambientes marítimos ou com luz fria podem parecer visualmente diferentes para ti.</p>
+          <p>Muitas utilizadores com tritanopia adaptam-se rapidamente usando padrões e intensidade luminosa.</p>
+          <p>Interfaces com demasiado azul claro podem parecer menos contrastantes.</p>
+          <p>Tons cyan e vermelho escuro costumam tornar-se mais fáceis de distinguir.</p>
+          <p>Algumas pessoas com tritanopia desenvolvem forte atenção a detalhes geométricos e profundidade.</p>
+          <p>O cérebro adapta-se naturalmente para interpretar informação visual além das cores.</p>
+          <p>John Dalton, o cientista que deu nome ao daltonismo, também tinha uma condição semelhante.</p>
+        </div>
+
+        <!-- ── SECTION 4 ── -->
+        <div id="refazer" class="section-header mb-8">
+          <span class="section-num">04</span>
+          <h2>Refazer o Diagnóstico</h2>
+        </div>
+        <div class="divider"></div>
+
+        <div class="refazer-card">
+          <div class="refazer-lead">A perceção visual pode variar dependendo da <em>iluminação</em>, brilho do ecrã e
+            ambiente à tua volta.</div>
+          <p class="refazer-body">Se sentes que este resultado não representa corretamente a tua visão, podes repetir o
+            diagnóstico para uma análise mais precisa.</p>
+          <p class="refazer-body" style="font-weight: 500; color: var(--text-dim); margin-top: 10px;">
+            "Queres repetir o diagnóstico? Os resultados podem variar dependendo da iluminação, brilho do ecrã e
+            condições do monitor."
+          </p>
+          <a href="#" class="btn-primary" style="margin-top: 15px;">Refazer Teste ↺</a>
+        </div>
+      </div> <!-- FIM aqualis-content-col -->
+
+      <aside class="profile-sidebar">
         <div class="profile-sidebar-header">
           <div class="profile-avatar">
-            <img src="../IMG/Aqualispfp.png" alt="Pyron"/>
+            <img src="../IMG/Aqualispfp.png" alt="Aqualis" />
           </div>
           <div class="profile-name-block">
-            <strong>Pyron</strong>
-            <span>Protanopia</span>
+            <strong>Aqualis</strong>
+            <span>Tritanomalia</span>
           </div>
         </div>
         <nav class="profile-sidebar-menu">
-          <a href="#perfil-visual" class="active">1. O teu Perfil Visual</a>
+          <a href="#perfil-visual">1. O teu Perfil Visual</a>
           <a href="#guia-vida">2. O teu Guia de Vida</a>
           <a href="#curiosidades">3. Curiosidades sobre o teu Tipo</a>
-          <a href="#chatbot">4. O teu Chatbot Personalizado</a>
-          <a href="#refazer">5. Refazer o Diagnóstico</a>
+          <a href="#refazer">4. Refazer o Diagnóstico</a>
         </nav>
+      </aside>
+
+    </div> <!-- FIM aqualis-grid-layout -->
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">
+          <div class="nav-logo-dot"></div>
+          ColorSight
+        </div>
+        <p class="footer-about">A tua percepção visual é extraordinária e envolvente. Descobrindo que és daltónico
+          abre-se um mundo novo de compreensão.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Plataforma</h4>
+        <ul>
+          <li><a href="#">Testar Demo</a></li>
+          <li><a href="#">Tipos de Daltonismo</a></li>
+          <li><a href="#">Dungeon da Cor</a></li>
+          <li><a href="#">Herói Cromático</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Conta</h4>
+        <ul>
+          <li><a href="registo.html">Criar Conta</a></li>
+          <li><a href="login.html">Login</a></li>
+          <li><a href="#">Perfil</a></li>
+          <li><a href="#">Resultados</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Info</h4>
+        <ul>
+          <li><a href="#">Sobre Nós</a></li>
+          <li><a href="#">Privacidade</a></li>
+          <li><a href="#">Termos</a></li>
+          <li><a href="#">Contacto</a></li>
+        </ul>
       </div>
     </div>
-    <!-- FIM COLUNA DIREITA -->
-
-  </div>
-  <!-- FIM profile-grid -->
-
-  <!-- ── SECTION 2 ── -->
-  <div id="guia-vida" class="section-header mb-8">
-    <span class="section-num">02</span>
-    <h2>O teu Guia de Vida</h2>
-  </div>
-  <div class="divider"></div>
-
-  <div class="card mb-20">
-    <h3>Tecnologia e Apps</h3>
-    <h3 style="color:var(--accent2);margin-top:0;">Filtros de Cor Recomendados para Proteção</h3>
-    <p>Podes com proteção filter mais facilidade em distinguir tons e algumas ferramentas tornam menos falsos contrastes entre partes.</p>
-    <p>Filtros de acessibilidade pode ajudar a aumentar contraste e tornar elementos mais fáceis de identificar para a tua vida.</p>
-    <h3>iOS</h3>
-    <ul class="tip-list">
-      <li>Filtros de Cor</li>
-      <li>Ajuste de Cores</li>
-      <li>Mais Reflexão</li>
-      <li>Ajuste de Tonalidade de Tela</li>
-      <li>Ativar os Filtros de Cor</li>
-    </ul>
-    <h3>Filtros para TVs</h3>
-    <ul class="tip-list">
-      <li>Modo de Acessibilidade</li>
-      <li>Modo de Daltonismo</li>
-      <li>Selecionar Correção de Cor</li>
-      <li>Ativar Modo Daltônico</li>
-    </ul>
-    <h3>Tritanopia</h3>
-    <p>Muitos sistemas adaptam automaticamente as cores do sistema para facilitar a visualização.</p>
-  </div>
-
-  <div class="card mb-20">
-    <h3>Extensões Úteis para Browser</h3>
-    <p>Consulta as ajudas de cor de extensão em tempo real para melhorar a leitura e a navegação para daltonismo em profundidade.</p>
-    <h3>Let's Color Blind</h3>
-    <p>Extensão para navegadores como funciona com controle e melhora a acessibilidade visual em websites.</p>
-    <p>WCAG Contrast Checker</p>
-    <p>O teu Ferramenta para identificar baixo contraste e melhora a acessibilidade visual em websites.</p>
-  </div>
-
-  <div class="two-col mb-20">
-    <div class="card">
-      <h3>Moda e Estilo</h3>
-      <p>Como escolher roupa que depende das tuas cores:</p>
-      <ul class="tip-list">
-        <li>Preferir cores sólidas</li>
-        <li>vibrantes</li>
-        <li>Combinar cores neutras</li>
-        <li>Apoiar nos padrões das roupas</li>
-        <li>Utilizar apps de moda e estilo</li>
-        <li>Separar roupa por ton</li>
-        <li>simples</li>
-        <li>branco no teu estilo</li>
-        <li>Usar etiquetas de cores</li>
-      </ul>
+    <div class="footer-bottom">
+      <span>© 2026 ColorSight. Todos os direitos reservados.</span>
+      <span>Contacto: geral@tinted.pt · +351 912 345 678</span>
     </div>
-    <div class="card">
-      <h3>Organizar a tua casa</h3>
-      <p>Separar roupa por:</p>
-      <ul class="tip-list">
-        <li>texturas</li>
-        <li>Usar lâmpadas de melhor qualidade</li>
-        <li>Considerar iluminação acesa e estável</li>
-      </ul>
-    </div>
-  </div>
+  </footer>
 
-  <div class="card mb-20">
-    <h3>Apps úteis para moda</h3>
-    <div class="app-row">
-      <span class="app-tag">Color Blind Pal</span>
-      <span class="app-tag">Color Blind Check</span>
-      <span class="app-tag">Lookout</span>
-    </div>
-    <p style="margin-top:12px;">Estas apps conseguem identificar cores através da câmara.</p>
-  </div>
-
-  <div class="card mb-20">
-    <h3>Alimentação e Cozinha</h3>
-    <p>Como identificar:</p>
-    <div class="three-col">
-      <div class="platform-chip">cor das frutas</div>
-      <div class="platform-chip">temperatura</div>
-      <div class="platform-chip">tempo de cozedura</div>
-    </div>
-    <p style="margin-top:16px;">Alimentos:</p>
-    <div class="app-row">
-      <span class="app-tag">Atum</span>
-      <span class="app-tag">Frango</span>
-      <span class="app-tag">Borrego</span>
-      <span class="app-tag">Porco</span>
-      <span class="app-tag">Carne de vaca/boi</span>
-    </div>
-  </div>
-
-  <div class="two-col mb-48">
-    <div class="card">
-      <h3>Trabalho e Carreira</h3>
-      <h3 style="color:var(--text-dim);font-size:.9rem;margin-top:0;">Ferramentas úteis</h3>
-      <ul class="tip-list">
-        <li>Softwares.com</li>
-        <li>Alta contrastada</li>
-        <li>Modos escuro</li>
-        <li>Versão de cor alta</li>
-      </ul>
-      <p style="margin-top:12px;"><strong style="color:var(--teal);">Contrato e Segurança</strong></p>
-      <p>Aprende como adaptar a tua profissão para criar um ambiente mais confortável e acessível.</p>
-    </div>
-    <div class="card">
-      <h3>Saúde e Bem-estar</h3>
-      <p>Ferramentas que vão ajudar a acompanhar a saúde visual.</p>
-      <p>Algumas ferramentas esperados:</p>
-      <ul class="tip-list">
-        <li>Bons olhos esperados</li>
-        <li>Verificar diferenciação de tons</li>
-        <li>Manter bem consultas de oftalmologia</li>
-      </ul>
-      <p style="margin-top:10px;">Adotar algumas estratégias e práticas a para o daltonismo e favorecer a melhorar a tua experiência visual.</p>
-    </div>
-  </div>
-
-  <!-- ── SECTION 3 ── -->
-  <div id="curiosidades" class="section-header mb-8">
-    <span class="section-num">03</span>
-    <h2>Curiosidades sobre o teu Tipo</h2>
-  </div>
-  <div class="divider"></div>
-
-  <div class="curiosity-card mb-32">
-    <p>Poucas curiosidades: a tua condição é uma das formas mais raras de daltonismo entre as três formas principais.</p>
-    <p>Animais como os cães Pói têm perceção visualmente diferente para para os diferentes para entre outros animais.</p>
-    <p>Ambientes com conflito de cor de Pói têm geralmente visualmente diferentes para você.</p>
-    <p>Alguns artistas e designers renomados descobriram formas de usar a sua perceção e habilidades criativas em profundidade.</p>
-    <p>Alguns povos antigos desconheciam a distinção e geração exata e produzida e profundidade.</p>
-  </div>
-
-  <!-- ── SECTION 4 ── -->
-  <div id="chatbot" class="section-header mb-8">
-    <span class="section-num">04</span>
-    <h2>O teu Chatbot "O mestre da cor Spectrus"</h2>
-  </div>
-  
-
-  <p style="margin-bottom:24px;">O Spectrus é o guardião do espectro visual — ele sabe tudo sobre a cor de que te encontras lá dentro.</p>
-
-  <section class="spectrus-wrapper">
-
-    <!-- LEFT -->
-    <div class="spectrus-side">
-
-      <div class="spectrus-card">
-
-        <div class="spectrus-header">
-          <h2>Spectrus</h2>
-          <!-- <span>Mestre da Cor</span> -->
-        </div>
-
-        <img src="../IMG/Spectrus.png" alt="Spectrus">
-
-        <div class="spectrus-stats">
-
-          <div class="spectrus-stat">
-            <i class="fa-solid fa-eye"></i>
-            <div>
-              <small>Especialidade</small>
-              <strong>Perceção Cromática</strong>
-            </div>
-          </div>
-
-          <div class="spectrus-stat">
-            <i class="fa-solid fa-shield"></i>
-            <div>
-              <small>Assistência</small>
-              <strong>24/7 Online</strong>
-            </div>
-          </div>
-
-          <div class="spectrus-stat">
-            <i class="fa-solid fa-wand-magic-sparkles"></i>
-            <div>
-              <small>Função</small>
-              <strong>Dicas e Ajuda</strong>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-
-    </div>
-
-    <!-- RIGHT -->
-    <div class="chat-container">
-
-      <div class="chat-top">
-
-        <div>
-          <h3>Chat com Spectrus</h3>
-          <span>● Online</span>
-        </div>
-
-      </div>
-
-      <div class="chat-body">
-
-        <div class="message bot">
-
-          <img src="../IMG/Spectruspfp.png">
-
-          <div class="message-content">
-            Olá 👋  
-            Sou o Spectrus.
-            Posso ajudar-te com:
-            <br><br>
-
-            • acessibilidade  
-            • filtros de cor  
-            • apps úteis  
-            • dicas para o dia a dia  
-            • conforto visual
-          </div>
-
-        </div>
-
-        <div class="message user">
-
-          <div class="message-content">
-            Quais são as melhores apps para identificar cores?
-          </div>
-
-        </div>
-
-        <div class="message bot">
-
-          <img src="../IMG/Spectruspfp.png">
-
-          <div class="message-content">
-
-            Algumas das melhores apps:
-
-            <br><br>
-
-            • Color Blind Pal  
-            • Seeing AI  
-            • Color Name AR  
-            • CVSimulator
-
-          </div>
-
-        </div>
-
-      </div>
-
-      <div class="chat-input">
-
-        <input type="text" placeholder="Pergunte ao Spectrus...">
-
-        <button>
-          <i class="fa-solid fa-paper-plane"></i>
-        </button>
-
-      </div>
-
-    </div>
-
-  </section>
-
-  <!-- ── SECTION 5 ── -->
-  <div id="refazer" class="section-header mb-8">
-    <span class="section-num">05</span>
-    <h2>Refazer o Diagnóstico</h2>
-  </div>
-  <div class="divider"></div>
-
-  <div class="refazer-card">
-    <div class="refazer-lead">A perceção visual pode variar dependendo da <em>iluminação</em>, brilho do ecrã e ambiente à tua volta.</div>
-    <p class="refazer-body">Se tiveres a achar que os resultados não correspondem à tua realidade atual, ou queres comparar, podes repetir o diagnóstico para uma análise mais precisa.</p>
-    <p class="refazer-body">Às vezes, pessoas com condições semelhantes podem ter variações diferentes — e estar sempre a refazer as coisas é normal.</p>
-    <a href="#" class="btn-primary">Refazer Teste ↺</a>
-  </div>
-
-</main>
-
-<!-- FOOTER -->
-<footer>
-  <div class="footer-top">
-    <div>
-      <div class="footer-logo">
-        <div class="nav-logo-dot"></div>
-        ColorSight
-      </div>
-      <p class="footer-about">A tua percepção visual é extraordinária e envolvente. Descobrindo que és daltónico abre-se um mundo novo de compreensão.</p>
-    </div>
-    <div class="footer-col">
-      <h4>Plataforma</h4>
-      <ul>
-        <li><a href="#">Testar Demo</a></li>
-        <li><a href="#">Tipos de Daltonismo</a></li>
-        <li><a href="#">Dungeon da Cor</a></li>
-        <li><a href="#">Herói Cromático</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h4>Conta</h4>
-      <ul>
-        <li><a href="registo.html">Criar Conta</a></li>
-        <li><a href="login.html">Login</a></li>
-        <li><a href="#">Perfil</a></li>
-        <li><a href="#">Resultados</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h4>Info</h4>
-      <ul>
-        <li><a href="#">Sobre Nós</a></li>
-        <li><a href="#">Privacidade</a></li>
-        <li><a href="#">Termos</a></li>
-        <li><a href="#">Contacto</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <span>© 2026 ColorSight. Todos os direitos reservados.</span>
-    <span>Contacto: geral@tinted.pt · +351 912 345 678</span>
-  </div>
-</footer>
-
+  <script type="module" src="../JS/navbar.js"></script>
 </body>
+
 </html>
