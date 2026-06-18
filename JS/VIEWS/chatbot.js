@@ -162,19 +162,28 @@ document.addEventListener('DOMContentLoaded', () => {
     // Show typing indicator
     showTypingIndicator();
 
-    // Load API Key from .env file dynamically
+    // Load API Key dynamically (config.json first, fallback to .env)
     let API_KEY = '';
     try {
-      const response = await fetch('../../.env');
-      if (response.ok) {
-        const envText = await response.text();
-        const match = envText.match(/GEMINI_API_KEY\s*=\s*(.+)/);
-        if (match) {
-          API_KEY = match[1].trim();
+      const resJson = await fetch('../../config.json');
+      if (resJson.ok) {
+        const data = await resJson.json();
+        if (data.GEMINI_API_KEY) {
+          API_KEY = data.GEMINI_API_KEY.trim();
+        }
+      }
+      if (!API_KEY) {
+        const resEnv = await fetch('../../.env');
+        if (resEnv.ok) {
+          const envText = await resEnv.text();
+          const match = envText.match(/GEMINI_API_KEY\s*=\s*(.+)/);
+          if (match) {
+            API_KEY = match[1].trim();
+          }
         }
       }
     } catch (err) {
-      console.warn('Não foi possível carregar a chave do ficheiro .env:', err);
+      console.warn('Não foi possível carregar a chave de API:', err);
     }
 
     // Helper for local responses (mock / fallback)
