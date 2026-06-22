@@ -1,6 +1,15 @@
 import Utilizador from './MODELS/Utilizador.js';
 
 document.addEventListener('DOMContentLoaded', () => {
+  // Injetar dinamicamente o CSS responsivo móvel
+  if (!document.getElementById('mobile-css-link')) {
+    const link = document.createElement('link');
+    link.id = 'mobile-css-link';
+    link.rel = 'stylesheet';
+    link.href = '../CSS/mobile.css';
+    document.head.appendChild(link);
+  }
+
   const logado = Utilizador.estaAutenticado();
   const user = Utilizador.getSessao();
   const currentPath = window.location.pathname;
@@ -76,10 +85,28 @@ document.addEventListener('DOMContentLoaded', () => {
       <a href="${logoHref}" class="nav-logo">
         ColorSight
       </a>
-      <div class="nav-links">
+      <button class="nav-toggle" id="nav-toggle-btn" aria-label="Toggle Menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <div class="nav-links" id="nav-links-menu">
         ${navLinksHtml}
       </div>
     `;
+
+    // Toggle menu hamburguer
+    const toggleBtn = document.getElementById('nav-toggle-btn');
+    const navLinksMenu = document.getElementById('nav-links-menu');
+    if (toggleBtn && navLinksMenu) {
+      toggleBtn.addEventListener('click', () => {
+        navLinksMenu.classList.toggle('open');
+        const icon = toggleBtn.querySelector('i');
+        if (navLinksMenu.classList.contains('open')) {
+          icon.className = 'fa-solid fa-xmark';
+        } else {
+          icon.className = 'fa-solid fa-bars';
+        }
+      });
+    }
 
     // Logout listener
     const logoutBtn = document.getElementById('nav-logout-btn');

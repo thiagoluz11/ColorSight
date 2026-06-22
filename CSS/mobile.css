@@ -1,0 +1,561 @@
+/* ══════════════════════════════════════════
+   ColorSight — CSS Responsivo para Mobile
+   Injetado dinamicamente via JS/navbar.js
+   ══════════════════════════════════════════ */
+
+/* ── CONFIGURAÇÕES GLOBAIS MÓVEIS (Até 768px) ── */
+@media (max-width: 768px) {
+  
+  /* Reset geral de padding em secções */
+  section {
+    padding: 60px 16px !important;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  /* ── 1. NAVBAR & MENU HAMBURGER ── */
+  nav {
+    padding: 14px 20px !important;
+    position: relative;
+  }
+
+  .nav-toggle {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    color: #fff;
+    font-size: 1.25rem;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .nav-toggle:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: var(--accent);
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: rgba(8, 13, 26, 0.96);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 24px !important;
+    gap: 16px !important;
+    z-index: 999;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    animation: slideDown 0.3s ease forwards;
+  }
+
+  .nav-links.open {
+    display: flex !important;
+  }
+
+  .nav-links a {
+    font-size: 0.95rem !important;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    width: 100%;
+  }
+
+  .nav-links a:last-child,
+  .nav-links a.nav-cta {
+    border-bottom: none;
+  }
+
+  .nav-links a.nav-cta {
+    text-align: center;
+    background: var(--accent) !important;
+    margin-top: 8px;
+    padding: 12px !important;
+  }
+
+  /* ── 2. PÁGINA PRINCIPAL (INDEX & POS-LOGIN) ── */
+  
+  /* Hero */
+  .hero {
+    min-height: auto !important;
+    padding: 100px 16px 50px !important;
+  }
+
+  .hero h1 {
+    font-size: 2.2rem !important;
+    line-height: 1.25 !important;
+  }
+
+  .hero p {
+    font-size: 0.95rem !important;
+    line-height: 1.6 !important;
+    margin-top: 16px !important;
+  }
+
+  .hero-btns {
+    flex-direction: column !important;
+    width: 100%;
+    gap: 12px !important;
+    margin-top: 32px !important;
+  }
+
+  .hero-btns a {
+    width: 100%;
+    justify-content: center;
+    padding: 14px !important;
+  }
+
+  /* Stats */
+  .hero-stats {
+    flex-direction: column !important;
+    align-items: center;
+    gap: 24px !important;
+    margin-top: 40px !important;
+    padding-top: 28px !important;
+    width: 100%;
+  }
+
+  .stat {
+    width: 100%;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding-bottom: 16px;
+  }
+
+  .stat:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  /* Test / Ishihara Section */
+  .test-inner {
+    grid-template-columns: 1fr !important;
+    gap: 40px !important;
+  }
+
+  .test-content {
+    text-align: center;
+  }
+
+  .test-content a.btn-primary {
+    display: inline-flex !important;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .ishihara-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .ishihara-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 8px !important;
+    max-width: 280px !important;
+  }
+
+  .stat-callout {
+    width: 100%;
+    justify-content: center;
+    padding: 14px !important;
+  }
+
+  /* Types Grid */
+  .types-grid {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+    margin-top: 36px !important;
+  }
+
+  .type-card {
+    padding: 20px !important;
+  }
+
+  /* How It Works Section */
+  .how-grid {
+    grid-template-columns: 1fr !important;
+    gap: 40px !important;
+    margin-top: 36px !important;
+  }
+
+  .step {
+    padding-bottom: 24px !important;
+    gap: 16px !important;
+  }
+
+  .step-num {
+    width: 36px !important;
+    height: 36px !important;
+    font-size: 0.75rem !important;
+  }
+
+  .illustration-card {
+    padding: 24px !important;
+  }
+
+  .hero-figure img {
+    max-width: 280px !important;
+  }
+
+  .floating-chip {
+    padding: 8px 12px !important;
+    font-size: 0.7rem !important;
+  }
+
+  .chip-top {
+    top: -10px !important;
+    right: 10px !important;
+  }
+
+  .chip-bot {
+    bottom: -10px !important;
+    left: 10px !important;
+  }
+
+  /* FAQ List */
+  .faq-list {
+    margin-top: 36px !important;
+  }
+
+  .faq-question {
+    padding: 16px 20px !important;
+    font-size: 0.88rem !important;
+  }
+
+  .faq-answer-inner {
+    padding: 0 20px 16px !important;
+    font-size: 0.8rem !important;
+  }
+
+  /* CTA Section */
+  .cta-card {
+    padding: 40px 20px !important;
+    border-radius: 16px !important;
+  }
+
+  /* Footer */
+  .footer-top {
+    grid-template-columns: 1fr !important;
+    gap: 32px !important;
+    text-align: center;
+  }
+
+  .footer-about {
+    max-width: 100% !important;
+    margin: 0 auto;
+  }
+
+  .footer-col h4 {
+    margin-bottom: 12px !important;
+  }
+
+  .footer-bottom {
+    flex-direction: column !important;
+    gap: 14px !important;
+    text-align: center;
+    padding-top: 20px !important;
+  }
+
+  /* Dashboard Pos Login Hero */
+  .hero-content {
+    grid-template-columns: 1fr !important;
+    gap: 32px !important;
+    margin-top: 30px !important;
+  }
+
+  /* ── 3. LOGIN & REGISTO CARD ── */
+  .card {
+    grid-template-columns: 1fr !important;
+    border-radius: 16px !important;
+    min-height: auto !important;
+  }
+
+  /* Oculta painel esquerdo visual em mobile */
+  .left {
+    display: none !important;
+  }
+
+  .right {
+    padding: 36px 20px !important;
+    width: 100%;
+  }
+
+  .right h1 {
+    font-size: 1.2rem !important;
+  }
+
+  .checkbox-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  /* ── 4. CHATBOT SPECTRUS (ChatBot.html) ── */
+  .spectrus-page {
+    padding: 80px 16px 60px !important;
+  }
+
+  .spectrus-wrapper {
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+  }
+
+  .spectrus-left-col {
+    text-align: center;
+  }
+
+  .spectrus-main-title {
+    font-size: 1.5rem !important;
+  }
+
+  .spectrus-card {
+    position: relative !important;
+    top: auto !important;
+    padding: 16px !important;
+  }
+
+  .spectrus-header h2 {
+    font-size: 1.4rem !important;
+  }
+
+  .spectrus-card img {
+    max-height: 140px !important;
+  }
+
+  .chat-top {
+    padding: 14px 16px !important;
+  }
+
+  .chat-top h3 {
+    font-size: 1.1rem !important;
+  }
+
+  .chat-body {
+    padding: 16px !important;
+    height: 400px !important;
+  }
+
+  .message {
+    max-width: 90% !important;
+    gap: 10px !important;
+  }
+
+  .message img {
+    width: 32px !important;
+    height: 32px !important;
+  }
+
+  .message-content {
+    padding: 12px 14px !important;
+    font-size: 0.88rem !important;
+  }
+
+  .chat-input {
+    padding: 10px 12px !important;
+    gap: 8px !important;
+  }
+
+  .chat-input input {
+    font-size: 0.88rem !important;
+  }
+
+  .chat-input button {
+    width: 38px !important;
+    height: 38px !important;
+    border-radius: 8px !important;
+  }
+
+  /* ── 5. DETALHES DO HERÓI (Noctis, Aqualis, Pyron, etc.) ── */
+  .hero-img {
+    margin-bottom: 20px !important;
+    border-radius: 0 0 12px 12px !important;
+  }
+
+  .aqualis-grid-layout {
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+  }
+
+  .profile-sidebar {
+    width: 100% !important;
+    position: relative !important;
+    top: auto !important;
+    margin-top: 16px;
+    padding: 20px !important;
+    border-radius: 12px !important;
+  }
+
+  .profile-sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .profile-sidebar-menu a {
+    padding: 10px 14px !important;
+    border-radius: 8px;
+    font-size: 0.88rem;
+  }
+
+  /* Duas colunas internas em cards de heróis */
+  .two-col {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 16px !important;
+  }
+
+  .app-row {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* ── 6. DIAGNÓSTICOS ── */
+  .diag-page {
+    padding: 80px 16px 40px !important;
+  }
+
+  .diag-card {
+    padding: 24px 16px 20px !important;
+    border-radius: 16px !important;
+  }
+
+  .diag-plate-wrap {
+    width: 220px !important;
+    height: 220px !important;
+    margin-bottom: 24px !important;
+  }
+
+  .diag-intro-icon {
+    width: 60px !important;
+    height: 60px !important;
+    font-size: 1.5rem !important;
+    margin-bottom: 20px !important;
+  }
+
+  .diag-intro h1 {
+    font-size: 1.4rem !important;
+  }
+
+  .diag-intro p {
+    font-size: 0.88rem !important;
+  }
+
+  .diag-intro-rules {
+    padding: 16px 18px !important;
+    margin: 20px 0 24px !important;
+  }
+
+  .diag-btn-start {
+    width: 100%;
+    text-align: center;
+    padding: 14px !important;
+  }
+
+  /* Opções de placas de Ishihara */
+  .diag-options {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
+  }
+
+  .diag-opt {
+    padding: 12px 6px !important;
+    font-size: 0.95rem !important;
+  }
+
+  /* Diagnóstico 2 (Nagel) */
+  .match-compare {
+    flex-direction: column !important;
+    height: auto !important;
+    gap: 12px !important;
+    align-items: stretch !important;
+  }
+
+  .match-ref-box {
+    height: 60px !important;
+    padding-bottom: 6px !important;
+  }
+
+  .match-arrow {
+    justify-content: center;
+    transform: rotate(90deg);
+    font-size: 1.2rem !important;
+    margin: 4px 0;
+  }
+
+  .match-question-box {
+    height: 60px !important;
+  }
+
+  #opcoes-grid {
+    gap: 10px !important;
+  }
+
+  .match-opt {
+    height: 70px !important;
+  }
+
+  /* Diagnóstico 3 (Farnsworth D-15) */
+  #sequencia,
+  #bandeja {
+    gap: 6px !important;
+    padding: 8px !important;
+    min-height: 56px !important;
+  }
+
+  .ficha,
+  .ficha-slot.vazio {
+    width: 38px !important;
+    height: 38px !important;
+    border-width: 1.5px !important;
+    border-radius: 6px !important;
+  }
+
+  .ficha-num {
+    font-size: 0.6rem !important;
+  }
+
+  .slot-num {
+    font-size: 0.5rem !important;
+  }
+
+  .ancora-wrap {
+    margin-bottom: 16px !important;
+  }
+
+  .instrucao-wrap {
+    padding: 10px 14px !important;
+    margin-bottom: 20px !important;
+  }
+
+  #instrucao-dinâmica {
+    font-size: 0.8rem !important;
+  }
+}
+
+/* ── ESTILOS EXTRAS DE MICRO-ANIMAÇÕES MÓVEIS ── */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Esconder nav-toggle no desktop */
+@media (min-width: 769px) {
+  .nav-toggle {
+    display: none !important;
+  }
+}
